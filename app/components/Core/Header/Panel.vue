@@ -47,7 +47,6 @@
 		<div
 			ref="contentRef"
 			class="CoreHeaderPanel__content"
-			data-lenis-prevent
 		>
 			<Transition
 				name="core-header-panel"
@@ -160,21 +159,6 @@
 			}
 		}
 
-		@media (prefers-reduced-motion: reduce) {
-			&__background,
-			&__content,
-			&--open &__content {
-				transition: none;
-			}
-		}
-
-		/* Height transitions inside a sticky header relayout the page every frame. */
-		@media (max-width: 888px) {
-			&__background {
-				scale: none;
-				transition: none;
-			}
-		}
 	}
 
 	.core-header-panel-enter-active,
@@ -190,15 +174,4 @@
 		translate: 0 6px;
 	}
 
-	@media (prefers-reduced-motion: reduce) {
-		.core-header-panel-enter-active,
-		.core-header-panel-leave-active {
-			transition: none;
-		}
-
-		.core-header-panel-enter-from,
-		.core-header-panel-leave-to {
-			translate: none;
-		}
-	}
 </style>

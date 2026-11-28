@@ -133,9 +133,4 @@
 		}
 	}
 
-	@media (prefers-reduced-motion: reduce) {
-		.Hero::before {
-			animation: none;
-		}
-	}
 </style>

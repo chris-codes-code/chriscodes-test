@@ -1,6 +1,5 @@
 import { createElementInstanceStore } from '~/assets/animations/utils/create-element-instance-store.js';
 import { getGSAP } from '~/assets/animations/utils/gsap-loader';
-import { prefersReducedMotion } from '~/assets/animations/utils/reduced-motion';
 
 const { deleteInstance, getInstance, setInstance } = createElementInstanceStore();
 
@@ -11,7 +10,7 @@ const getTargets = (root) =>
 
 const animateContentText = {
 	init(root) {
-		if (!root || getInstance(root) || prefersReducedMotion()) return;
+		if (!root || getInstance(root)) return;
 
 		const targets = getTargets(root);
 		if (!targets.length) return;

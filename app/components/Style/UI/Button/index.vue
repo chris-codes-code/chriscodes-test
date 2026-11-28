@@ -111,30 +111,13 @@
 			}
 		}
 
-		@media (hover: hover) and (pointer: fine) {
-			a:hover &,
-			button:not(:disabled):hover & {
-				.StyleUIButton__bg {
-					background-color: var(--style-ui-button-hover);
-					scale: calc(
-						(var(--style-ui-button-size-unit) + var(--style-ui-button-scale-factor)) / var(--style-ui-button-size-unit)
-					);
-				}
-			}
-		}
-
-		@media (prefers-reduced-motion: reduce) {
-			&,
-			&__bg,
-			&__bg::after {
-				transition: none;
-			}
-
-			a:focus-visible & &__bg,
-			button:focus-visible & &__bg,
-			a:hover & &__bg,
-			button:hover & &__bg {
-				scale: 1;
+		a:hover &,
+		button:not(:disabled):hover & {
+			.StyleUIButton__bg {
+				background-color: var(--style-ui-button-hover);
+				scale: calc(
+					(var(--style-ui-button-size-unit) + var(--style-ui-button-scale-factor)) / var(--style-ui-button-size-unit)
+				);
 			}
 		}
 	}

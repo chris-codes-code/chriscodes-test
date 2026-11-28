@@ -1,5 +1,3 @@
-import { prefersNativeScroll } from '~/assets/animations/utils/reduced-motion';
-
 export const coreHeaderContext = Symbol('coreHeaderContext');
 
 export function useCoreHeader() {
@@ -7,7 +5,6 @@ export function useCoreHeader() {
 	const { isHeaderPanelOpen } = useModal();
 
 	let previousY = 0;
-	let lenis = null;
 
 	const onScroll = () => {
 		if (isHeaderPanelOpen.value) {
@@ -31,17 +28,11 @@ export function useCoreHeader() {
 	});
 
 	onMounted(() => {
-		if (prefersNativeScroll()) return;
-
 		previousY = window.scrollY;
-		lenis = useLenis();
-
-		if (lenis) lenis.on('scroll', onScroll);
-		else window.addEventListener('scroll', onScroll, { passive: true });
+		window.addEventListener('scroll', onScroll, { passive: true });
 	});
 
 	onUnmounted(() => {
-		lenis?.off('scroll', onScroll);
 		window.removeEventListener('scroll', onScroll, { passive: true });
 	});
 }

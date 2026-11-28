@@ -58,7 +58,7 @@ export default defineNuxtPlugin(() => {
 
 			if (path !== currentPath) return;
 
-			// Stop the native/Nuxt hash snap and animate with Lenis when available.
+			// Stop the native/Nuxt hash snap and animate the scroll.
 			event.preventDefault();
 			closeAll();
 

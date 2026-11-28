@@ -115,9 +115,6 @@
 				pointer-events: auto;
 			}
 
-			@media (prefers-reduced-motion: reduce) {
-				transition: none;
-			}
 		}
 
 		&__content {

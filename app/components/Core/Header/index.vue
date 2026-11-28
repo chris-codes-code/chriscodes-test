@@ -122,22 +122,17 @@
 			position: absolute;
 			z-index: 0;
 			inset: 0;
-			background-color: rgba(var(--theme-color-primary-rgb), 0.92);
+			background-color: rgba(var(--theme-color-primary-rgb), 0.5);
 			border-radius: 20px;
 			outline: 1px solid rgba(var(--theme-color-secondary-rgb), 0.05);
 			overflow: hidden;
-
-			/* Blur samples the whole page. On first load that stalls every other animation until the phone caches it. */
-			@media (min-width: 889px) {
-				background-color: rgba(var(--theme-color-primary-rgb), 0.5);
-				corner-shape: squircle;
-				transition:
-					background-color var(--theme-color-ease),
-					outline-color var(--theme-color-ease);
-				backdrop-filter: blur(8px);
-				-webkit-backdrop-filter: blur(8px);
-				box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-			}
+			corner-shape: squircle;
+			transition:
+				background-color var(--theme-color-ease),
+				outline-color var(--theme-color-ease);
+			backdrop-filter: blur(8px);
+			-webkit-backdrop-filter: blur(8px);
+			box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
 		}
 
 		&__container {
@@ -153,15 +148,12 @@
 			height: var(--core-header-container-height);
 			width: fit-content;
 			min-width: min(100%, 360px);
-
-			@media (min-width: 889px) {
-				scale: var(--core-header-scale);
-				opacity: var(--core-header-opacity);
-				transform-origin: center;
-				transition:
-					scale 0.3s var(--core-header-ease),
-					opacity 0.3s var(--core-header-ease);
-			}
+			scale: var(--core-header-scale);
+			opacity: var(--core-header-opacity);
+			transform-origin: center;
+			transition:
+				scale 0.3s var(--core-header-ease),
+				opacity 0.3s var(--core-header-ease);
 
 			.CoreHeader--hidden & {
 				pointer-events: none;

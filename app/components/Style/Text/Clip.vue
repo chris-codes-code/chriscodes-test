@@ -99,14 +99,4 @@
 		}
 	}
 
-	@media (prefers-reduced-motion: reduce) {
-		.StyleTextClip {
-			transition: none;
-		}
-
-		.StyleTextClip__glow,
-		.StyleTextClip__text {
-			animation: none;
-		}
-	}
 </style>
