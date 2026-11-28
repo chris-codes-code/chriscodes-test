@@ -133,14 +133,6 @@
 			backdrop-filter: blur(8px);
 			-webkit-backdrop-filter: blur(8px);
 			box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-
-			/* Sticky + backdrop-filter re-blurs the page on every scroll frame. */
-			@media (pointer: coarse), (hover: none) {
-				backdrop-filter: none;
-				-webkit-backdrop-filter: none;
-				box-shadow: none;
-				background-color: color-mix(in srgb, var(--theme-color-primary) 92%, transparent);
-			}
 		}
 
 		&__container {
@@ -165,6 +157,23 @@
 
 			.CoreHeader--hidden & {
 				pointer-events: none;
+			}
+		}
+
+		/* Phone: sticky + blur/scale forces a repaint of everything scrolling underneath. */
+		@media (max-width: 888px) {
+			&__background {
+				backdrop-filter: none;
+				-webkit-backdrop-filter: none;
+				box-shadow: none;
+				corner-shape: initial;
+				background-color: color-mix(in srgb, var(--theme-color-primary) 92%, transparent);
+			}
+
+			&__island {
+				scale: none;
+				opacity: 1;
+				transition: none;
 			}
 		}
 

@@ -104,7 +104,8 @@
 		--core-header-panel-edge-gap: calc(
 			(var(--core-header-height) - var(--core-header-container-height)) / 2 - var(--core-header-panel-open-offset)
 		);
-		--core-header-panel-max-height: calc(100dvh - var(--core-header-panel-edge-gap) * 2);
+		/* svh, not dvh — dvh tracks the mobile URL bar and relayouts this sticky header while scrolling. */
+		--core-header-panel-max-height: calc(100svh - var(--core-header-panel-edge-gap) * 2);
 
 		position: absolute;
 		top: 0;
