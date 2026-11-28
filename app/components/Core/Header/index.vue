@@ -3,7 +3,7 @@
 
 	const route = useRoute();
 	const router = useRouter();
-	const { isVisible, isSnap, show } = useCoreHeaderContext();
+	const { isVisible } = useCoreHeaderContext();
 	const { isHeaderPanelOpen, closeAll } = useModal();
 
 	defineProps({
@@ -11,10 +11,6 @@
 			default: null,
 			type: Array,
 		},
-	});
-
-	onMounted(() => {
-		show({ snap: true });
 	});
 
 	watch(
@@ -36,7 +32,6 @@
 
 	const classObj = computed(() => ({
 		'CoreHeader--hidden': !isVisible.value,
-		'CoreHeader--snap': isSnap.value,
 		'CoreHeader--panel-open': isHeaderPanelOpen.value,
 	}));
 </script>
@@ -162,10 +157,6 @@
 
 			.CoreHeader--hidden & {
 				pointer-events: none;
-			}
-
-			.CoreHeader--snap & {
-				transition: none;
 			}
 		}
 

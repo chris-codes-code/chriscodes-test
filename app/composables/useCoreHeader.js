@@ -1,73 +1,53 @@
-import {
-	getIsAnchorScrolling,
-	onAnchorScrollingChange,
-} from '~/assets/animations/utils/anchor-scroll-state';
 import { prefersNativeScroll } from '~/assets/animations/utils/reduced-motion';
 
 export const coreHeaderContext = Symbol('coreHeaderContext');
 
 export function useCoreHeader() {
-	const isSnap = ref(false);
-	const isAnchorScrolling = ref(getIsAnchorScrolling());
+	const isVisible = ref(true);
 	const { isHeaderPanelOpen } = useModal();
 
-	const { isVisible, show, bind, unbind } = useScrollVisibility({
-		getActivationDistance: () => 40,
-		showThreshold: 50,
-		isActive: () => !isHeaderPanelOpen.value && !isAnchorScrolling.value,
-		onShow: () => {
-			isSnap.value = false;
-		},
-		onHide: ({ snap }) => {
-			isSnap.value = snap;
-		},
-	});
+	let previousY = 0;
+	let lenis = null;
 
-	provide(coreHeaderContext, {
-		isVisible,
-		isSnap,
-		show,
-	});
-
-	watch(isHeaderPanelOpen, (isOpen) => {
-		if (isOpen) show({ snap: true });
-	});
-
-	watch(isAnchorScrolling, (scrolling) => {
-		if (scrolling) show({ snap: true });
-	});
-
-	onMounted(() => {
-		// Mobile: sticky only — no show/hide scroll behaviour.
-		if (prefersNativeScroll()) {
+	const onScroll = () => {
+		if (isHeaderPanelOpen.value) {
 			isVisible.value = true;
+			previousY = window.scrollY;
 			return;
 		}
 
-		bind();
+		const y = window.scrollY;
 
-		const stopWatchingAnchorScroll = onAnchorScrollingChange((value) => {
-			isAnchorScrolling.value = value;
-		});
+		if (y <= 0 || y < previousY) isVisible.value = true;
+		else if (y > previousY) isVisible.value = false;
 
-		onUnmounted(stopWatchingAnchorScroll);
+		previousY = y;
+	};
+
+	provide(coreHeaderContext, { isVisible });
+
+	watch(isHeaderPanelOpen, (open) => {
+		if (open) isVisible.value = true;
+	});
+
+	onMounted(() => {
+		if (prefersNativeScroll()) return;
+
+		previousY = window.scrollY;
+		lenis = useLenis();
+
+		if (lenis) lenis.on('scroll', onScroll);
+		else window.addEventListener('scroll', onScroll, { passive: true });
 	});
 
 	onUnmounted(() => {
-		unbind();
+		lenis?.off('scroll', onScroll);
+		window.removeEventListener('scroll', onScroll, { passive: true });
 	});
-
-	return {
-		isVisible,
-		isSnap,
-		show,
-	};
 }
 
 export function useCoreHeaderContext() {
 	return inject(coreHeaderContext, {
 		isVisible: ref(true),
-		isSnap: ref(false),
-		show: () => {},
 	});
 }
