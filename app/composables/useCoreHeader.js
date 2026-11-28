@@ -10,8 +10,8 @@ export function useCoreHeader() {
 	const isSnap = ref(false);
 	const isAnchorScrolling = ref(getIsAnchorScrolling());
 	const { isHeaderPanelOpen } = useModal();
-	// Touch: keep header always visible — show/hide was janking mobile scroll.
-	const hideOnScroll = !prefersNativeScroll();
+	// Mobile: sticky only — never bind show/hide scroll behaviour.
+	const isMobile = prefersNativeScroll();
 
 	const { isVisible, show, bind, unbind } = useScrollVisibility({
 		getActivationDistance: () => 40,
@@ -24,6 +24,8 @@ export function useCoreHeader() {
 			isSnap.value = snap;
 		},
 	});
+
+	if (isMobile) isVisible.value = true;
 
 	provide(coreHeaderContext, {
 		isVisible,
@@ -40,7 +42,12 @@ export function useCoreHeader() {
 	});
 
 	onMounted(() => {
-		if (hideOnScroll) bind();
+		if (isMobile) {
+			isVisible.value = true;
+			return;
+		}
+
+		bind();
 
 		const stopWatchingAnchorScroll = onAnchorScrollingChange((value) => {
 			isAnchorScrolling.value = value;
@@ -50,7 +57,7 @@ export function useCoreHeader() {
 	});
 
 	onUnmounted(() => {
-		if (hideOnScroll) unbind();
+		if (!isMobile) unbind();
 	});
 
 	return {
