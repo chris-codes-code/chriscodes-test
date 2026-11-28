@@ -2,6 +2,7 @@ import {
 	getIsAnchorScrolling,
 	onAnchorScrollingChange,
 } from '~/assets/animations/utils/anchor-scroll-state';
+import { prefersNativeScroll } from '~/assets/animations/utils/reduced-motion';
 
 export const coreHeaderContext = Symbol('coreHeaderContext');
 
@@ -9,6 +10,8 @@ export function useCoreHeader() {
 	const isSnap = ref(false);
 	const isAnchorScrolling = ref(getIsAnchorScrolling());
 	const { isHeaderPanelOpen } = useModal();
+	// Touch: keep header always visible — show/hide was janking mobile scroll.
+	const hideOnScroll = !prefersNativeScroll();
 
 	const { isVisible, show, bind, unbind } = useScrollVisibility({
 		getActivationDistance: () => 40,
@@ -37,7 +40,7 @@ export function useCoreHeader() {
 	});
 
 	onMounted(() => {
-		bind();
+		if (hideOnScroll) bind();
 
 		const stopWatchingAnchorScroll = onAnchorScrollingChange((value) => {
 			isAnchorScrolling.value = value;
@@ -47,7 +50,7 @@ export function useCoreHeader() {
 	});
 
 	onUnmounted(() => {
-		unbind();
+		if (hideOnScroll) unbind();
 	});
 
 	return {
