@@ -78,7 +78,7 @@
 			gap: var(--columns-gap-x);
 
 			.PrimitiveButton:disabled {
-				color: rgb(from currentColor r g b / 25%);
+				color: rgba(var(--theme-ink-rgb), 0.25);
 			}
 		}
 

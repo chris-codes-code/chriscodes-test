@@ -32,26 +32,6 @@
 	};
 
 	watch([headerPanel, isHeaderPanelOpen], () => measure(), { flush: 'post' });
-
-	onMounted(() => {
-		measure();
-
-		// iOS fires resize while the URL bar shows/hides. Only remeasure if the panel is open.
-		const onResize = () => {
-			if (isHeaderPanelOpen.value) measure();
-		};
-		window.addEventListener('resize', onResize);
-
-		const observer = new ResizeObserver(() => {
-			if (isHeaderPanelOpen.value) measure();
-		});
-		if (contentRef.value) observer.observe(contentRef.value);
-
-		onUnmounted(() => {
-			observer.disconnect();
-			window.removeEventListener('resize', onResize);
-		});
-	});
 </script>
 
 <template>
@@ -130,7 +110,7 @@
 			transform-origin: top center;
 			border-radius: 20px;
 			corner-shape: squircle;
-			border: 1px solid color-mix(in srgb, var(--theme-color-primary) 5%, transparent);
+			border: 1px solid rgba(var(--theme-color-primary-rgb), 0.05);
 			transition:
 				height 0.5s var(--core-header-panel-spring),
 				scale 0.5s var(--core-header-panel-spring),
@@ -184,6 +164,14 @@
 			&__background,
 			&__content,
 			&--open &__content {
+				transition: none;
+			}
+		}
+
+		/* Height transitions inside a sticky header relayout the page every frame. */
+		@media (max-width: 888px) {
+			&__background {
+				scale: none;
 				transition: none;
 			}
 		}

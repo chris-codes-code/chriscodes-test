@@ -79,7 +79,7 @@
 			max-width: var(--content-width-sm);
 			border-radius: 20px;
 			corner-shape: squircle;
-			outline: 1px solid color-mix(in srgb, var(--theme-color-primary) 5%, transparent);
+			outline: 1px solid rgba(var(--theme-color-primary-rgb), 0.05);
 			box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
 			overflow: visible;
 			pointer-events: auto;

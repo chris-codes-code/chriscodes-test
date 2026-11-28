@@ -107,9 +107,9 @@
 
 	.FormInput {
 		--form-input-width: 100%;
-		--form-input-border-color: color-mix(in srgb, currentColor 5%, transparent);
-		--form-input-border-color-focus: color-mix(in srgb, currentColor 15%, transparent);
-		--form-input-hover: color-mix(in srgb, currentColor 5%, transparent);
+		--form-input-border-color: rgba(var(--theme-ink-rgb), 0.05);
+		--form-input-border-color-focus: rgba(var(--theme-ink-rgb), 0.15);
+		--form-input-hover: rgba(var(--theme-ink-rgb), 0.05);
 		--form-input-radius: 16px;
 
 		&--width-half {
@@ -147,7 +147,7 @@
 
 		&__error-message {
 			grid-area: end;
-			color: rgb(from currentColor r g b / 50%);
+			color: rgba(var(--theme-ink-rgb), 0.5);
 			transition: color var(--theme-color-ease);
 		}
 
@@ -195,7 +195,7 @@
 			}
 
 			&::placeholder {
-				color: rgb(from currentColor r g b / 35%);
+				color: rgba(var(--theme-ink-rgb), 0.35);
 				transition: opacity var(--transition-fast-ease);
 			}
 

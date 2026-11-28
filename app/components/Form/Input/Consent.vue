@@ -133,7 +133,7 @@
 		}
 
 		&__consent-description {
-			color: rgb(from currentColor r g b / 75%);
+			color: rgba(var(--theme-ink-rgb), 0.75);
 
 			text-wrap: balance;
 

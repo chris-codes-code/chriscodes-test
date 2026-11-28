@@ -18,8 +18,8 @@
 
 <style>
 	.StyleUIButtonIcon {
-		--style-ui-button-icon-hover: color-mix(in srgb, currentColor 5%, transparent);
-		--style-ui-button-icon-hover-active: color-mix(in srgb, currentColor 15%, transparent);
+		--style-ui-button-icon-hover: rgba(var(--theme-ink-rgb), 0.05);
+		--style-ui-button-icon-hover-active: rgba(var(--theme-ink-rgb), 0.15);
 
 		display: flex;
 		align-items: center;

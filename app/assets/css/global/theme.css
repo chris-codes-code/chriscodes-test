@@ -17,6 +17,8 @@ body.is-theme-transitioning {
 }
 
 .--theme-inverse {
+	--theme-ink-rgb: var(--theme-color-primary-rgb);
+
 	background-color: var(--theme-color-secondary);
 	color: var(--theme-color-primary);
 	transition: var(--theme-transition);

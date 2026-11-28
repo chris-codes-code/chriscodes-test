@@ -192,7 +192,7 @@
 			overflow: hidden;
 			margin-top: var(--space-md);
 			height: 2px;
-			background: rgb(from currentColor r g b / 15%);
+			background: rgba(var(--theme-ink-rgb), 0.15);
 		}
 
 		&__bar {

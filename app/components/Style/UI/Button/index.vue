@@ -27,9 +27,9 @@
 <style>
 	.StyleUIButton {
 		--style-ui-button-color: var(--theme-color-secondary);
-		--style-ui-button-border: color-mix(in srgb, currentColor 20%, transparent);
-		--style-ui-button-hover: color-mix(in srgb, currentColor 5%, transparent);
-		--style-ui-button-hover-active: color-mix(in srgb, currentColor 15%, transparent);
+		--style-ui-button-border: rgba(var(--theme-ink-rgb), 0.2);
+		--style-ui-button-hover: rgba(var(--theme-ink-rgb), 0.05);
+		--style-ui-button-hover-active: rgba(var(--theme-ink-rgb), 0.15);
 		--style-ui-button-scale-factor: 4;
 		--style-ui-button-size-unit: 40;
 

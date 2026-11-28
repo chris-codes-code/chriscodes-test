@@ -122,17 +122,22 @@
 			position: absolute;
 			z-index: 0;
 			inset: 0;
-			background-color: color-mix(in srgb, var(--theme-color-primary) 50%, transparent);
+			background-color: rgba(var(--theme-color-primary-rgb), 0.92);
 			border-radius: 20px;
-			corner-shape: squircle;
-			outline: 1px solid color-mix(in srgb, var(--theme-color-secondary) 5%, transparent);
-			transition:
-				background-color var(--theme-color-ease),
-				outline-color var(--theme-color-ease);
+			outline: 1px solid rgba(var(--theme-color-secondary-rgb), 0.05);
 			overflow: hidden;
-			backdrop-filter: blur(8px);
-			-webkit-backdrop-filter: blur(8px);
-			box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+
+			/* Blur samples the whole page. On first load that stalls every other animation until the phone caches it. */
+			@media (min-width: 889px) {
+				background-color: rgba(var(--theme-color-primary-rgb), 0.5);
+				corner-shape: squircle;
+				transition:
+					background-color var(--theme-color-ease),
+					outline-color var(--theme-color-ease);
+				backdrop-filter: blur(8px);
+				-webkit-backdrop-filter: blur(8px);
+				box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+			}
 		}
 
 		&__container {
@@ -148,32 +153,18 @@
 			height: var(--core-header-container-height);
 			width: fit-content;
 			min-width: min(100%, 360px);
-			scale: var(--core-header-scale);
-			opacity: var(--core-header-opacity);
-			transform-origin: center;
-			transition:
-				scale 0.3s var(--core-header-ease),
-				opacity 0.3s var(--core-header-ease);
+
+			@media (min-width: 889px) {
+				scale: var(--core-header-scale);
+				opacity: var(--core-header-opacity);
+				transform-origin: center;
+				transition:
+					scale 0.3s var(--core-header-ease),
+					opacity 0.3s var(--core-header-ease);
+			}
 
 			.CoreHeader--hidden & {
 				pointer-events: none;
-			}
-		}
-
-		/* Phone: sticky + blur/scale forces a repaint of everything scrolling underneath. */
-		@media (max-width: 888px) {
-			&__background {
-				backdrop-filter: none;
-				-webkit-backdrop-filter: none;
-				box-shadow: none;
-				corner-shape: initial;
-				background-color: color-mix(in srgb, var(--theme-color-primary) 92%, transparent);
-			}
-
-			&__island {
-				scale: none;
-				opacity: 1;
-				transition: none;
 			}
 		}
 

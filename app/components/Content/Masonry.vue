@@ -179,7 +179,7 @@
 			overflow: hidden;
 			border-radius: 20px;
 			corner-shape: squircle;
-			outline: 1px solid color-mix(in srgb, var(--theme-color-secondary) 5%, transparent);
+			outline: 1px solid rgba(var(--theme-color-secondary-rgb), 0.05);
 			transition: outline-color var(--theme-color-ease);
 		}
 
@@ -226,7 +226,7 @@
 			aspect-ratio: 16 / 9;
 			border-radius: 20px;
 			corner-shape: squircle;
-			outline: 1px solid color-mix(in srgb, var(--theme-color-secondary) 5%, transparent);
+			outline: 1px solid rgba(var(--theme-color-secondary-rgb), 0.05);
 			overflow: hidden;
 			transition: outline-color var(--theme-color-ease);
 		}

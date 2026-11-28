@@ -12,6 +12,7 @@ body {
 		--theme-color-primary-rgb: var(--color-dark-rgb);
 		--theme-color-secondary: var(--color-white);
 		--theme-color-secondary-rgb: var(--color-white-rgb);
+		--theme-ink-rgb: var(--theme-color-secondary-rgb);
 	}
 
 	&[data-theme='light'] {
@@ -19,6 +20,7 @@ body {
 		--theme-color-primary-rgb: var(--color-white-rgb);
 		--theme-color-secondary: var(--color-dark);
 		--theme-color-secondary-rgb: var(--color-dark-rgb);
+		--theme-ink-rgb: var(--theme-color-secondary-rgb);
 	}
 
 	position: relative;
@@ -34,8 +36,8 @@ body {
 		inset: -40%;
 		pointer-events: none;
 		background:
-			radial-gradient(circle at 28% 34%, color-mix(in srgb, white 7%, transparent), transparent 46%),
-			radial-gradient(circle at 74% 68%, color-mix(in srgb, black 6%, transparent), transparent 48%);
+			radial-gradient(circle at 28% 34%, rgba(255, 255, 255, 0.07), transparent 46%),
+			radial-gradient(circle at 74% 68%, rgba(0, 0, 0, 0.06), transparent 48%);
 		filter: blur(130px);
 		animation: page-wash 36s ease-in-out infinite alternate;
 	}

@@ -168,7 +168,7 @@
 			color: var(--theme-color-secondary);
 			border-radius: 20px;
 			corner-shape: squircle;
-			border: 1px solid color-mix(in srgb, var(--theme-color-secondary) 5%, transparent);
+			border: 1px solid rgba(var(--theme-color-secondary-rgb), 0.05);
 			box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
 			-webkit-overflow-scrolling: touch;
 			overscroll-behavior: none;

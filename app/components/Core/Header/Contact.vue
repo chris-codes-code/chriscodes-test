@@ -90,12 +90,12 @@
 				min-height: 44px;
 				color: var(--theme-color-primary);
 				background-color: var(--theme-color-secondary);
-				border-color: color-mix(in srgb, var(--theme-color-primary) 8%, transparent);
+				border-color: rgba(var(--theme-color-primary-rgb), 0.08);
 			}
 
 			:deep(.FormSubmit__submit:hover .StyleUIButtonIcon),
 			:deep(.FormSubmit__submit:focus-visible .StyleUIButtonIcon) {
-				background-color: color-mix(in srgb, var(--theme-color-secondary) 90%, var(--theme-color-primary));
+				background-color: rgba(var(--theme-color-secondary-rgb), 0.9);
 			}
 
 			:deep(textarea.FormInput__input) {

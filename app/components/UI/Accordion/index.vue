@@ -110,10 +110,10 @@
 		}
 
 		&__entry {
-			border-bottom: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+			border-bottom: 1px solid rgba(var(--theme-ink-rgb), 0.25);
 
 			&:first-child {
-				border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+				border-top: 1px solid rgba(var(--theme-ink-rgb), 0.25);
 			}
 		}
 
