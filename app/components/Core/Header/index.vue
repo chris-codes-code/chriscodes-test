@@ -14,7 +14,6 @@
 	});
 
 	onMounted(() => {
-		// Always reveal on first load, even when the page opens mid-scroll.
 		show({ snap: true });
 	});
 

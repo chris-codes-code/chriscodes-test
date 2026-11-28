@@ -5,16 +5,14 @@ import {
 
 export const coreHeaderContext = Symbol('coreHeaderContext');
 
-export function useCoreHeader(headerRef) {
+export function useCoreHeader() {
 	const isSnap = ref(false);
 	const isAnchorScrolling = ref(getIsAnchorScrolling());
 	const { isHeaderPanelOpen } = useModal();
 
-	const { isVisible, isSticky, show, bind, unbind } = useScrollVisibility({
-		getActivationDistance: () => headerRef.value?.offsetHeight || 0,
+	const { isVisible, show, bind, unbind } = useScrollVisibility({
+		getActivationDistance: () => 40,
 		showThreshold: 50,
-		enableSticky: true,
-		// Keep the island visible while the panel is open or nav is scrolling to a section.
 		isActive: () => !isHeaderPanelOpen.value && !isAnchorScrolling.value,
 		onShow: () => {
 			isSnap.value = false;
@@ -25,7 +23,6 @@ export function useCoreHeader(headerRef) {
 	});
 
 	provide(coreHeaderContext, {
-		isSticky,
 		isVisible,
 		isSnap,
 		show,
@@ -54,7 +51,6 @@ export function useCoreHeader(headerRef) {
 	});
 
 	return {
-		isSticky,
 		isVisible,
 		isSnap,
 		show,
@@ -63,7 +59,6 @@ export function useCoreHeader(headerRef) {
 
 export function useCoreHeaderContext() {
 	return inject(coreHeaderContext, {
-		isSticky: ref(false),
 		isVisible: ref(true),
 		isSnap: ref(false),
 		show: () => {},

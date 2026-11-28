@@ -26,7 +26,7 @@
 	>
 		<div class="HeroScroller__container HeroScroller__container--primary">
 			<StyleTitlePrimary
-				title="code create repeat"
+				title="create"
 				direction="right"
 			/>
 		</div>
@@ -39,7 +39,7 @@
 
 			<div class="HeroScroller__container HeroScroller__container--secondary">
 				<StyleTitlePrimary
-					title="code create repeat"
+					title="code"
 					level="span"
 				/>
 			</div>

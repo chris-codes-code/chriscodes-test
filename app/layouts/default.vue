@@ -12,13 +12,7 @@
 		},
 	}));
 
-	const headerRef = ref(null);
-
-	const { isSticky } = useCoreHeader(headerRef);
-
-	const headerClass = computed(() => ({
-		'Layout__header--sticky': isSticky.value,
-	}));
+	useCoreHeader();
 
 	const layoutClass = computed(() => ({
 		'Layout--panel-open': isHeaderPanelOpen.value,
@@ -50,11 +44,7 @@
 			:text="notification.text"
 		/>
 
-		<div
-			ref="headerRef"
-			class="Layout__header"
-			:class="headerClass"
-		>
+		<div class="Layout__header">
 			<CoreHeader :links="navigation.links" />
 		</div>
 
@@ -93,14 +83,10 @@
 		--core-total-header-height: calc(var(--core-header-height) + var(--core-notification-height));
 
 		&__header {
-			position: relative;
+			position: sticky;
 			top: 0;
 			z-index: 10;
 			pointer-events: none;
-
-			&--sticky {
-				position: sticky;
-			}
 
 			.Layout--panel-open & {
 				z-index: 28;

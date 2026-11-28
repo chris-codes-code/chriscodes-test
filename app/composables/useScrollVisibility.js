@@ -1,19 +1,14 @@
 export function useScrollVisibility({
 	getActivationDistance = () => 0,
-	showThreshold = 10,
-	enableSticky = true,
+	showThreshold = 50,
 	isActive = () => true,
-	scrollActionDisabled = null,
 	onShow = null,
 	onHide = null,
 } = {}) {
 	const isVisible = ref(true);
-	const isSticky = ref(false);
 
 	let previousScrollY = 0;
 	let scrollUpStartY = null;
-	let wasSticky = false;
-	let wasActive = true;
 
 	const show = ({ snap = false } = {}) => {
 		isVisible.value = true;
@@ -25,87 +20,47 @@ export function useScrollVisibility({
 		onHide?.({ snap });
 	};
 
-	const getScrollY = () => window.scrollY;
-
-	const updateSticky = () => {
-		if (!enableSticky) return;
-
-		const scrollY = getScrollY();
-
-		if (scrollY <= 0) isSticky.value = false;
-		else if (scrollY > getActivationDistance()) isSticky.value = true;
-	};
-
-	const updateVisibility = () => {
-		const scrollY = getScrollY();
+	const handleScroll = () => {
+		const scrollY = window.scrollY;
 
 		if (!isActive()) {
 			scrollUpStartY = null;
-			wasActive = false;
 			if (!isVisible.value) show({ snap: true });
+			previousScrollY = scrollY;
 			return;
 		}
 
-		const justBecameActive = !wasActive;
-		wasActive = true;
-
-		const scrollingDown = scrollY > previousScrollY;
-		const pastActivation = scrollY > getActivationDistance();
-
-		if (!pastActivation) {
+		if (scrollY <= getActivationDistance()) {
 			scrollUpStartY = null;
 			if (!isVisible.value) show();
+			previousScrollY = scrollY;
 			return;
 		}
+
+		const scrollingDown = scrollY > previousScrollY;
 
 		if (scrollingDown) {
 			scrollUpStartY = null;
-			if (isVisible.value && !justBecameActive) {
-				hide({ snap: enableSticky && isSticky.value && !wasSticky });
+			if (isVisible.value) hide();
+		} else if (!isVisible.value) {
+			if (scrollUpStartY === null) scrollUpStartY = scrollY;
+			if (scrollUpStartY - scrollY >= showThreshold) {
+				scrollUpStartY = null;
+				show();
 			}
-			return;
-		}
-
-		if (isVisible.value) {
+		} else {
 			scrollUpStartY = null;
-			return;
 		}
 
-		if (scrollUpStartY === null) scrollUpStartY = scrollY;
-
-		if (scrollUpStartY - scrollY >= showThreshold) {
-			scrollUpStartY = null;
-			show();
-		}
-	};
-
-	const handleScroll = () => {
-		const scrollY = getScrollY();
-
-		if (scrollActionDisabled?.value && scrollY !== 0) return;
-
-		updateSticky();
-		updateVisibility();
-		wasSticky = isSticky.value;
 		previousScrollY = scrollY;
 	};
 
 	let lenis = null;
 
-	const resetScrollBaseline = () => {
-		previousScrollY = getScrollY();
-		scrollUpStartY = null;
-		wasActive = false;
-		updateSticky();
-		wasSticky = isSticky.value;
-	};
-
 	const bind = () => {
-		resetScrollBaseline();
+		previousScrollY = window.scrollY;
 
-		if (import.meta.client) {
-			lenis = useLenis();
-		}
+		if (import.meta.client) lenis = useLenis();
 
 		if (lenis) lenis.on('scroll', handleScroll);
 		else window.addEventListener('scroll', handleScroll, { passive: true });
@@ -118,11 +73,9 @@ export function useScrollVisibility({
 
 	return {
 		isVisible,
-		isSticky,
 		show,
 		hide,
 		bind,
 		unbind,
-		resetScrollBaseline,
 	};
 }
