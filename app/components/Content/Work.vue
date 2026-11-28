@@ -1,4 +1,6 @@
 <script setup>
+	import { prefersNativeScroll } from '~/assets/animations/utils/reduced-motion';
+
 	const props = defineProps({
 		entries: {
 			default: null,
@@ -8,6 +10,7 @@
 
 	const projectsPerRow = 2;
 	const activeEntry = ref(null);
+	const animateModal = !prefersNativeScroll();
 
 	const rows = computed(() => {
 		if (!props.entries?.length) return [];
@@ -50,14 +53,12 @@
 			if (active instanceof HTMLElement) active.blur();
 		}
 
-		// Outro + modal open together
-		workAnimation?.out?.(rootRef.value);
+		if (animateModal) workAnimation?.out?.(rootRef.value);
 		activeEntry.value = entry;
 	};
 
 	const closeEntry = () => {
-		// Intro back + modal close together
-		workAnimation?.in?.(rootRef.value);
+		if (animateModal) workAnimation?.in?.(rootRef.value);
 		activeEntry.value = null;
 	};
 </script>
