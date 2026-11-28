@@ -33,12 +33,12 @@
 		submit: {
 			cta: 'Send',
 			success: {
-				message: 'Thanks for your message, I’ll be in touch soon.',
-				resetText: null,
+				message: 'Thanks for getting in touch. I’ll get back to you soon. If you would like to send another message, ',
+				resetText: 'click here.',
 			},
 			error: {
-				message: 'Something went wrong. ',
-				resetText: 'Try again',
+				message: 'Something went wrong. Message me directly at chriscodes.co@gmail.com or,',
+				resetText: 'click here and try again.',
 			},
 		},
 	};

@@ -127,7 +127,10 @@
 			border: 1px solid var(--form-input-border-color);
 			border-radius: 6px;
 			corner-shape: squircle;
-			transition: var(--theme-interactive-transition);
+			transition:
+				background-color var(--transition-fast-ease),
+				color var(--theme-color-ease),
+				border-color var(--theme-color-ease);
 
 			&::after {
 				content: '';

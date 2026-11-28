@@ -126,6 +126,8 @@
 		}
 
 		&__content {
+			--theme-ink-rgb: var(--theme-color-primary-rgb);
+
 			position: relative;
 			z-index: 1;
 			display: flex;

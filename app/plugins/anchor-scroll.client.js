@@ -3,6 +3,7 @@ import { scrollToAnchor, scrollToTop } from '~/assets/animations/utils/scroll-to
 export default defineNuxtPlugin(() => {
 	const router = useRouter();
 	const { closeAll } = useModal();
+	let pendingHash = null;
 
 	const scrollForHash = (hash, { immediate = false, delay = 0 } = {}) => {
 		if (!hash) return;
@@ -25,6 +26,13 @@ export default defineNuxtPlugin(() => {
 
 	router.afterEach((to, from) => {
 		if (to.fullPath === from.fullPath) return;
+
+		if (pendingHash) {
+			const hash = pendingHash;
+			pendingHash = null;
+			scrollForHash(hash, { delay: to.path === from.path ? 40 : 120 });
+			return;
+		}
 
 		if (to.hash) {
 			const delay = to.path === from.path ? 40 : 120;
@@ -56,17 +64,21 @@ export default defineNuxtPlugin(() => {
 			const path = href.slice(0, hashIndex) || '/';
 			const currentPath = router.currentRoute.value.path;
 
-			if (path !== currentPath) return;
-
-			// Stop the native/Nuxt hash snap and animate the scroll.
+			// Scroll without writing the hash into the address bar.
 			event.preventDefault();
 			closeAll();
 
-			if (router.currentRoute.value.hash !== hash) {
-				router.push({ path: currentPath, hash });
-			} else {
-				scrollForHash(hash, { delay: 40 });
+			if (path !== currentPath) {
+				pendingHash = hash;
+				router.push({ path });
+				return;
 			}
+
+			if (router.currentRoute.value.hash) {
+				router.replace({ path: currentPath, hash: '' });
+			}
+
+			scrollForHash(hash, { delay: 40 });
 		},
 		true,
 	);

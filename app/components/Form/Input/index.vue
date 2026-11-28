@@ -187,7 +187,10 @@
 			border-radius: var(--form-input-radius);
 			corner-shape: squircle;
 			outline: none;
-			transition: var(--theme-interactive-transition);
+			transition:
+				background-color var(--transition-fast-ease),
+				color var(--theme-color-ease),
+				border-color var(--theme-color-ease);
 			font-size: 13px;
 
 			@media (--screen-mobile) {
@@ -196,7 +199,9 @@
 
 			&::placeholder {
 				color: rgba(var(--theme-ink-rgb), 0.35);
-				transition: opacity var(--transition-fast-ease);
+				transition:
+					opacity var(--transition-fast-ease),
+					color var(--theme-color-ease);
 			}
 
 			&:hover:not(:disabled):not(:focus) {

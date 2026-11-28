@@ -80,7 +80,7 @@
 		</div>
 
 		<div class="FormSubmit__section FormSubmit__section--success">
-			<div class="FormSubmit__notice type-body">
+			<div class="FormSubmit__notice">
 				<PrimitiveHTML
 					v-if="successMessage"
 					:html="successMessage"
@@ -103,7 +103,7 @@
 		</div>
 
 		<div class="FormSubmit__section FormSubmit__section--error">
-			<div class="FormSubmit__notice type-body">
+			<div class="FormSubmit__notice">
 				<PrimitiveHTML
 					v-if="errorMessage"
 					:html="errorMessage"
@@ -128,6 +128,8 @@
 </template>
 
 <style>
+	@import '~/assets/layout/css/media-queries.css';
+
 	.FormSubmit {
 		display: flex;
 
@@ -158,6 +160,8 @@
 		}
 
 		&__action {
+			font: inherit;
+			font-size: inherit;
 			opacity: 0.5;
 			transition: opacity var(--transition-fast-ease);
 
@@ -168,9 +172,15 @@
 		}
 
 		&__notice {
+			font-family: var(--font-family-primary);
+			font-size: 13px;
+			line-height: 1.25;
 			word-break: break-word;
-
 			transition: color var(--theme-color-ease);
+
+			@media (--screen-mobile) {
+				font-size: 16px;
+			}
 		}
 	}
 </style>
