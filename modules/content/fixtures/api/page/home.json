@@ -16,7 +16,7 @@
 				"id": "about",
 				"layout": "text",
 				"title": null,
-				"text": "<p>Hi, I’m a full-stack engineer with 11 years of experience building scalable products. I specialise in front-end craft, headless architectures and modern JavaScript.</p><p>I also design processes that make it easy for people to contribute, help developers grow, and leave room to improve as we go. I care about shipping work that holds up in production, with accessibility, performance, scalability and maintainability in mind.</p><p>I lead delivery, mentor engineers, and work closely with designers and clients to turn complex ideas into software that lasts, using AI-assisted workflows alongside solid architecture to move quicker without cutting corners.</p>"
+				"text": "<p>Hi, I’m a full-stack engineer with 11 years of experience building scalable products. I specialise in front-end craft, headless architectures and modern JavaScript.</p><p>I also design processes that make it easy for people to contribute, help developers grow, and leave room to improve as we go. I care about shipping work that holds up in production, with accessibility, performance, scalability and maintainability in mind.</p><p>I lead delivery, mentor engineers, and work closely with designers and clients to turn complex ideas into high-quality applications, using AI-assisted workflows alongside solid architecture to move quicker without cutting corners.</p>"
 			},
 			{
 				"id": "work",
