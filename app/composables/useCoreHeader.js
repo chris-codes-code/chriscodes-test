@@ -10,8 +10,6 @@ export function useCoreHeader() {
 	const isSnap = ref(false);
 	const isAnchorScrolling = ref(getIsAnchorScrolling());
 	const { isHeaderPanelOpen } = useModal();
-	// Mobile: sticky only — never bind show/hide scroll behaviour.
-	const isMobile = prefersNativeScroll();
 
 	const { isVisible, show, bind, unbind } = useScrollVisibility({
 		getActivationDistance: () => 40,
@@ -24,8 +22,6 @@ export function useCoreHeader() {
 			isSnap.value = snap;
 		},
 	});
-
-	if (isMobile) isVisible.value = true;
 
 	provide(coreHeaderContext, {
 		isVisible,
@@ -42,7 +38,8 @@ export function useCoreHeader() {
 	});
 
 	onMounted(() => {
-		if (isMobile) {
+		// Mobile: sticky only — no show/hide scroll behaviour.
+		if (prefersNativeScroll()) {
 			isVisible.value = true;
 			return;
 		}
@@ -57,7 +54,7 @@ export function useCoreHeader() {
 	});
 
 	onUnmounted(() => {
-		if (!isMobile) unbind();
+		unbind();
 	});
 
 	return {

@@ -138,13 +138,6 @@
 			backdrop-filter: blur(8px);
 			-webkit-backdrop-filter: blur(8px);
 			box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
-
-			@media (pointer: coarse), (hover: none) {
-				/* Sticky + live backdrop-blur is expensive while scrolling on phones. */
-				backdrop-filter: none;
-				-webkit-backdrop-filter: none;
-				background-color: color-mix(in srgb, var(--theme-color-primary) 94%, transparent);
-			}
 		}
 
 		&__container {
@@ -173,14 +166,6 @@
 
 			.CoreHeader--snap & {
 				transition: none;
-			}
-
-			/* Mobile: always visible — no hide/show animation. */
-			@media (pointer: coarse), (hover: none) {
-				scale: 1;
-				opacity: 1;
-				transition: none;
-				pointer-events: auto;
 			}
 		}
 

@@ -58,7 +58,6 @@ const animateLandingIntro = {
 			instance.timeline.to(targets, { ...to, stagger: config.intro.secondaryDelay });
 
 			// Scroll fade — separate scrub, armed immediately (idle at scroll 0).
-			// Skip scale on touch: scaling a WebGL parent every scroll frame is brutal on mobile GPUs.
 			const scrubTo = prefersNativeScroll()
 				? { opacity: 0.35 }
 				: { opacity: 0.35, scale: 0.97 };
