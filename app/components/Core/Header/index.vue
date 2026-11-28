@@ -133,6 +133,14 @@
 			backdrop-filter: blur(8px);
 			-webkit-backdrop-filter: blur(8px);
 			box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+
+			/* Sticky + backdrop-filter re-blurs the page on every scroll frame. */
+			@media (pointer: coarse), (hover: none) {
+				backdrop-filter: none;
+				-webkit-backdrop-filter: none;
+				box-shadow: none;
+				background-color: color-mix(in srgb, var(--theme-color-primary) 92%, transparent);
+			}
 		}
 
 		&__container {

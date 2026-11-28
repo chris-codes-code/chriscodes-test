@@ -36,10 +36,15 @@
 	onMounted(() => {
 		measure();
 
-		const onResize = () => measure();
+		// iOS fires resize while the URL bar shows/hides. Only remeasure if the panel is open.
+		const onResize = () => {
+			if (isHeaderPanelOpen.value) measure();
+		};
 		window.addEventListener('resize', onResize);
 
-		const observer = new ResizeObserver(() => measure());
+		const observer = new ResizeObserver(() => {
+			if (isHeaderPanelOpen.value) measure();
+		});
 		if (contentRef.value) observer.observe(contentRef.value);
 
 		onUnmounted(() => {
