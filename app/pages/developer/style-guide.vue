@@ -1,8 +1,21 @@
+<script setup>
+	useHead({
+		title: 'Style Guide | CREATE ✱ CODE ✱ REPEAT',
+		meta: [
+			{
+				name: 'description',
+				content: 'Style guide for CREATE ✱ CODE ✱ REPEAT.',
+			},
+			{ name: 'robots', content: 'noindex' },
+		],
+	});
+</script>
+
 <template>
 	<div class="StyleGuide">
 		<div class="StyleGuide__heading">
 			<BlockContainer>
-				<span class="StyleGuide__subtitle">Chris Codes Launch Kit</span>
+				<span class="StyleGuide__subtitle">CREATE ✱ CODE ✱ REPEAT</span>
 
 				<h1 class="StyleGuide__title">Style Guide</h1>
 			</BlockContainer>

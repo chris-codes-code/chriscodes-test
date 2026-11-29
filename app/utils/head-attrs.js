@@ -1,7 +1,6 @@
 import { getPagePath } from './page-paths.js';
 import { getAbsoluteImageURL } from './absolute-image-url.js';
-
-const SITE_NAME = 'CREATE ✱ CODE ✱ REPEAT';
+import { SITE_NAME } from './site-meta.js';
 
 const getAttrs = ({ seo, path = '/', image: fallbackImage = null } = {}) => {
 	const { SITE_URL } = useRuntimeConfig().public;

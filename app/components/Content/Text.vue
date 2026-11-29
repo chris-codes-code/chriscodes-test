@@ -39,19 +39,21 @@
 		<BlockContainer>
 			<BlockColumns class="ContentText__columns">
 				<BlockColumn class="ContentText__column">
-					<h2
-						v-if="title"
-						class="ContentText__title"
-					>
-						{{ title }}
-					</h2>
+					<div class="ContentText__reveal">
+						<h2
+							v-if="title"
+							class="ContentText__title"
+						>
+							{{ title }}
+						</h2>
 
-					<StyleText class="type-body type-body--lg">
-						<PrimitiveHTML
-							class="ContentText__text"
-							:html="text"
-						/>
-					</StyleText>
+						<StyleText class="type-body type-body--lg">
+							<PrimitiveHTML
+								class="ContentText__text"
+								:html="text"
+							/>
+						</StyleText>
+					</div>
 				</BlockColumn>
 			</BlockColumns>
 		</BlockContainer>
@@ -69,8 +71,12 @@
 		&__column {
 			width: 100%;
 
+			@media (--screen-tablet-min) {
+				width: calc(2 / var(--columns) * 100%);
+			}
+
 			@media (--screen-desktop) {
-				width: 50%;
+				width: calc(4 / var(--columns) * 100%);
 			}
 		}
 

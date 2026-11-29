@@ -133,9 +133,9 @@
 		}
 	],
 	"seo": {
-		"title": "Content Components | Chris Codes Launch Kit",
-		"description": "Content Components description",
+		"title": "Content Components | CREATE ✱ CODE ✱ REPEAT",
+		"description": "Examples of content components.",
 		"image": null,
-		"noindex": false
+		"noindex": true
 	}
 }

@@ -11,6 +11,18 @@ html {
 	z-index: 30;
 }
 
+@property --page-wash-light {
+	syntax: '<color>';
+	inherits: true;
+	initial-value: rgba(255, 255, 255, 0.09);
+}
+
+@property --page-wash-dark {
+	syntax: '<color>';
+	inherits: true;
+	initial-value: rgba(0, 0, 0, 0.18);
+}
+
 body {
 	&[data-theme='dark'] {
 		--theme-color-primary: var(--color-dark);
@@ -18,6 +30,8 @@ body {
 		--theme-color-secondary: var(--color-white);
 		--theme-color-secondary-rgb: var(--color-white-rgb);
 		--theme-ink-rgb: var(--theme-color-secondary-rgb);
+		--page-wash-light: rgba(255, 255, 255, 0.09);
+		--page-wash-dark: rgba(0, 0, 0, 0.18);
 	}
 
 	&[data-theme='light'] {
@@ -26,6 +40,8 @@ body {
 		--theme-color-secondary: var(--color-dark);
 		--theme-color-secondary-rgb: var(--color-dark-rgb);
 		--theme-ink-rgb: var(--theme-color-secondary-rgb);
+		--page-wash-light: rgba(255, 255, 255, 0.55);
+		--page-wash-dark: rgba(34, 37, 34, 0.06);
 	}
 
 	position: relative;
@@ -33,25 +49,36 @@ body {
 	font: var(--font-body);
 	background-color: var(--theme-color-primary);
 	color: var(--theme-color-secondary);
+	transition:
+		var(--theme-transition),
+		--page-wash-light var(--theme-color-ease),
+		--page-wash-dark var(--theme-color-ease);
 
-	/* &::before {
+	&::before {
 		content: '';
 		position: fixed;
 		z-index: -1;
-		inset: -40%;
+		inset: -20%;
 		pointer-events: none;
 		background:
-			radial-gradient(circle at 28% 34%, rgba(255, 255, 255, 0.07), transparent 46%),
-			radial-gradient(circle at 74% 68%, rgba(0, 0, 0, 0.06), transparent 48%);
-		filter: blur(130px);
-		animation: page-wash 36s ease-in-out infinite alternate;
-	} */
+			radial-gradient(circle at 28% 34%, var(--page-wash-light) 0%, transparent 52%),
+			radial-gradient(circle at 74% 68%, var(--page-wash-dark) 0%, transparent 54%);
+		transform: translate3d(0, 0, 0);
+	}
 }
 
-/* @keyframes page-wash {
-	to {
-		translate: 4% -3%;
-		rotate: 8deg;
-		scale: 1.05;
+@media (hover: hover) and (pointer: fine) {
+	@media (prefers-reduced-motion: no-preference) {
+		body::before {
+			will-change: transform;
+			animation: page-wash 36s ease-in-out infinite alternate;
+		}
 	}
-} */
+}
+
+@keyframes page-wash {
+	to {
+		translate: 3% -2%;
+		scale: 1.04;
+	}
+}

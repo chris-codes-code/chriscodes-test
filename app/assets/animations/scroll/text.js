@@ -1,5 +1,7 @@
+import { config } from '~/assets/animations/config';
 import { createElementInstanceStore } from '~/assets/animations/utils/create-element-instance-store.js';
 import { getGSAP } from '~/assets/animations/utils/gsap-loader';
+import { scrollTriggerConfig } from '~/assets/animations/utils/scroll-reveal.js';
 
 const { deleteInstance, getInstance, setInstance } = createElementInstanceStore();
 
@@ -12,13 +14,27 @@ const animateContentText = {
 	init(root) {
 		if (!root || getInstance(root)) return;
 
+		const reveal = root.querySelector('.ContentText__reveal');
 		const targets = getTargets(root);
-		if (!targets.length) return;
+		if (!reveal && !targets.length) return;
 
 		const { gsap, SplitText, ScrollTrigger } = getGSAP();
 		const splits = [];
 
 		const context = gsap.context(() => {
+			if (reveal) {
+				gsap.set(reveal, { opacity: 0, filter: 'blur(12px)' });
+				gsap.to(reveal, {
+					opacity: 1,
+					filter: 'blur(0px)',
+					duration: config.duration.reveal * 0.7,
+					ease: config.ease.reveal,
+					scrollTrigger: scrollTriggerConfig(root, {
+						start: 'top 92%',
+					}),
+				});
+			}
+
 			const words = targets.flatMap((target) => {
 				const split = SplitText.create(target, {
 					type: 'words',

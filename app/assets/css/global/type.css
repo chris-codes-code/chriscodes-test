@@ -63,7 +63,7 @@ p,
 }
 
 .type-body--lg {
-	font-size: max(18px, 1.5vw);
+	font-size: max(20px, 1.5vw);
 
 	:where(p) {
 		font-size: inherit;

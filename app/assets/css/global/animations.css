@@ -19,7 +19,6 @@
 .ContentWork__entries,
 .ContentTitle,
 .ContentImage__column,
-.ContentText__title,
-.ContentText__text {
+.ContentText__reveal {
 	opacity: 0;
 }

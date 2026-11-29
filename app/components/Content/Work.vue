@@ -142,7 +142,7 @@
 
 			@media (orientation: portrait) {
 				/* width: calc(4 / var(--columns) * (100vw - var(--container-gutter) * 2)); */
-				width: column-width(4);
+				width: column-width(3);
 			}
 
 			@media (orientation: landscape) {

@@ -1,6 +1,7 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 
 import layoutConfig from './app/assets/layout/config.json';
+import { SITE_DESCRIPTION, SITE_NAME } from './app/utils/site-meta.js';
 
 declare const process: { env: Record<string, string | undefined> };
 
@@ -19,7 +20,7 @@ export default defineNuxtConfig({
 				...(isStaging ? [{ name: 'robots', content: 'noindex, nofollow' }] : []),
 				{
 					name: 'description',
-					content: 'Full-stack developer specialising in digital UI/UX experiences.',
+					content: SITE_DESCRIPTION,
 				},
 				{
 					name: 'theme-color',
@@ -55,7 +56,7 @@ export default defineNuxtConfig({
 				{ rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
 				{ rel: 'manifest', href: '/site.webmanifest' },
 			],
-			title: 'Chris Codes',
+			title: SITE_NAME,
 			viewport: 'width=device-width, initial-scale=1',
 		},
 		pageTransition: {
@@ -98,7 +99,7 @@ export default defineNuxtConfig({
 		minify: true,
 	},
 	site: {
-		name: 'Chris Codes',
+		name: SITE_NAME,
 		url: process.env.SITE_URL,
 	},
 	sitemap: {

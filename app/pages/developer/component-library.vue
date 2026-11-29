@@ -1,8 +1,21 @@
+<script setup>
+	useHead({
+		title: 'Component Library | CREATE ✱ CODE ✱ REPEAT',
+		meta: [
+			{
+				name: 'description',
+				content: 'Component library for CREATE ✱ CODE ✱ REPEAT.',
+			},
+			{ name: 'robots', content: 'noindex' },
+		],
+	});
+</script>
+
 <template>
 	<div class="ComponentLibrary">
 		<div class="ComponentLibrary__heading">
 			<BlockContainer>
-				<span class="ComponentLibrary__subtitle">Chris Codes Launch Kit</span>
+				<span class="ComponentLibrary__subtitle">CREATE ✱ CODE ✱ REPEAT</span>
 
 				<h1 class="ComponentLibrary__title">Component Library</h1>
 			</BlockContainer>

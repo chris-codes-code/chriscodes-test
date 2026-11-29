@@ -1,7 +1,6 @@
 import { getPagePath } from './page-paths.js';
 import { getAbsoluteImageURL } from './absolute-image-url.js';
-
-const SITE_NAME = 'CODE ✱ CREATE ✱ REPEAT';
+import { SITE_NAME } from './site-meta.js';
 
 const siteBase = (siteUrl) => {
 	const base = typeof siteUrl === 'string' ? siteUrl.replace(/\/$/, '') : '';

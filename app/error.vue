@@ -1,5 +1,7 @@
 <script setup>
-	defineProps({
+	import { SITE_NAME } from '~/utils/site-meta.js';
+
+	const props = defineProps({
 		error: {
 			type: Object,
 			required: true,
@@ -10,6 +12,17 @@
 		404: 'Page not found',
 		500: 'There was an issue',
 	};
+
+	useHead(() => ({
+		title: `${status[props.error.statusCode] || status[500]} | ${SITE_NAME}`,
+		meta: [
+			{
+				name: 'description',
+				content: status[props.error.statusCode] || status[500],
+			},
+			{ name: 'robots', content: 'noindex' },
+		],
+	}));
 </script>
 
 <template>

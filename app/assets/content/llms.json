@@ -1,16 +1,16 @@
 {
 	"title": "CREATE ✱ CODE ✱ REPEAT",
-	"description": "Chris Codes Launch Kit is a starter site for building and launching new digital projects.",
+	"description": "Full-stack engineer specialising in front-end craft, headless architectures, and modern JavaScript.",
 	"pages": [
 		{
 			"loc": "/",
 			"title": "CREATE ✱ CODE ✱ REPEAT",
-			"description": "Chris Codes Launch Kit is a starter site for building and launching new digital projects."
+			"description": "Full-stack engineer specialising in front-end craft, headless architectures, and modern JavaScript."
 		},
 		{
 			"loc": "/work",
 			"title": "Work",
-			"description": "Selected work from Chris Codes, digital projects, product builds, and studio collaborations."
+			"description": "Selected digital projects, product builds, and studio collaborations."
 		}
 	]
 }
