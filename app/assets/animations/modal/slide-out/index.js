@@ -1,7 +1,6 @@
 import { config } from '~/assets/animations/config';
 import { createElementInstanceStore } from '~/assets/animations/utils/create-element-instance-store.js';
 import { getGSAP } from '~/assets/animations/utils/gsap-loader';
-import { lockBodyScroll, unlockBodyScroll } from '~/assets/animations/utils/body-scroll-lock';
 
 const { deleteInstance, getInstance, setInstance } = createElementInstanceStore();
 
@@ -62,8 +61,6 @@ const animateModalSlideOut = {
 	beforeEnter: (modal) => {
 		if (!modal) return;
 
-		lockBodyScroll();
-
 		const { gsap } = getGSAP();
 		const instance = ensureInstance(modal);
 		const { header, overlay, tray } = getElements(modal);
@@ -113,7 +110,6 @@ const animateModalSlideOut = {
 
 		getInstance(modal)?.context?.revert();
 		deleteInstance(modal);
-		unlockBodyScroll();
 	},
 };
 
