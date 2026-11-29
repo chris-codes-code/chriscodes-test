@@ -24,7 +24,12 @@
 		},
 	});
 
-	const colorStyle = computed(() => (props.color ? { color: `var(--color-${props.color})` } : undefined));
+	const colorStyle = computed(() => {
+		if (!props.color) return undefined;
+
+		const token = props.color === 'accent' ? 'accent-text' : props.color;
+		return { color: `var(--color-${token})` };
+	});
 
 	const label = computed(() => {
 		if (!props.title?.trim()) return '';

@@ -24,7 +24,7 @@ export default defineNuxtConfig({
 				},
 				{
 					name: 'theme-color',
-					content: '#111111',
+					content: '#141414',
 				},
 			],
 			link: [

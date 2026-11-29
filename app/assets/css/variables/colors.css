@@ -5,6 +5,11 @@
 	--color-white-rgb: 255, 255, 255;
 	--color-accent: #dfff4f;
 	--color-accent-rgb: 223, 255, 79;
-	--color-dark: #222522;
-	--color-dark-rgb: 34, 37, 34;
+	--color-accent-text: var(--color-accent);
+	--color-dark: #141414;
+	--color-dark-rgb: 20, 20, 20;
+	--color-blue: #0a2463;
+	--color-blue-rgb: 10, 36, 99;
+	--color-red: #c1121f;
+	--color-red-rgb: 193, 18, 31;
 }

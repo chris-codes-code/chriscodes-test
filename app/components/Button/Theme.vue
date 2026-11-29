@@ -2,20 +2,7 @@
 	const { theme, toggleTheme } = useTheme();
 
 	const changeTheme = () => {
-		const body = document.body;
-
-		body.classList.add('is-theme-transitioning');
-
 		toggleTheme();
-
-		const onEnd = (event) => {
-			if (event.target !== body || event.propertyName !== 'background-color') return;
-
-			body.classList.remove('is-theme-transitioning');
-			body.removeEventListener('transitionend', onEnd);
-		};
-
-		body.addEventListener('transitionend', onEnd);
 	};
 </script>
 
@@ -31,7 +18,7 @@
 				mode="out-in"
 			>
 				<SVGIcon
-					v-if="theme === 'dark'"
+					v-if="theme === 'dark' || theme === 'blue' || theme === 'red'"
 					key="dark"
 					class="ButtonTheme__icon"
 					icon="dark"

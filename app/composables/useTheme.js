@@ -1,10 +1,56 @@
 const THEME_COOKIE = 'theme';
-const THEMES = ['light', 'dark'];
 
-const getDefaultTheme = () => {
-	// const hour = new Date().getHours();
-	// return hour >= 18 || hour < 6 ? 'dark' : 'light';
-	return 'dark';
+export const THEME_OPTIONS = [
+	{
+		id: 'dark',
+		label: 'Dark',
+		swatch: '#141414',
+		ink: '#ffffff',
+	},
+	{
+		id: 'light',
+		label: 'Light',
+		swatch: '#ffffff',
+		ink: '#141414',
+	},
+	{
+		id: 'blue',
+		label: 'Blue',
+		swatch: '#0a2463',
+		ink: '#ffffff',
+	},
+	{
+		id: 'yellow',
+		label: 'Yellow',
+		swatch: '#dfff4f',
+		ink: '#000000',
+	},
+	{
+		id: 'red',
+		label: 'Red',
+		swatch: '#c1121f',
+		ink: '#ffffff',
+	},
+];
+
+const THEMES = THEME_OPTIONS.map((option) => option.id);
+
+const getDefaultTheme = () => 'dark';
+
+const applyThemeTransition = () => {
+	if (!import.meta.client) return;
+
+	const body = document.body;
+	body.classList.add('is-theme-transitioning');
+
+	const onEnd = (event) => {
+		if (event.target !== body || event.propertyName !== 'background-color') return;
+
+		body.classList.remove('is-theme-transitioning');
+		body.removeEventListener('transitionend', onEnd);
+	};
+
+	body.addEventListener('transitionend', onEnd);
 };
 
 export function useTheme() {
@@ -16,14 +62,24 @@ export function useTheme() {
 		secure: !import.meta.dev,
 	});
 
-	if (!THEMES.includes(theme.value)) theme.value = 'light';
+	if (!THEMES.includes(theme.value)) theme.value = 'dark';
+
+	const setTheme = (next) => {
+		if (!THEMES.includes(next) || next === theme.value) return;
+
+		applyThemeTransition();
+		theme.value = next;
+	};
 
 	const toggleTheme = () => {
-		theme.value = theme.value === 'dark' ? 'light' : 'dark';
+		const darkish = theme.value === 'dark' || theme.value === 'blue' || theme.value === 'red';
+		setTheme(darkish ? 'light' : 'dark');
 	};
 
 	return {
 		theme,
+		themes: THEME_OPTIONS,
+		setTheme,
 		toggleTheme,
 	};
 }

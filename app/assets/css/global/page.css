@@ -41,7 +41,38 @@ body {
 		--theme-color-secondary-rgb: var(--color-dark-rgb);
 		--theme-ink-rgb: var(--theme-color-secondary-rgb);
 		--page-wash-light: rgba(255, 255, 255, 0.55);
-		--page-wash-dark: rgba(34, 37, 34, 0.06);
+		--page-wash-dark: rgba(20, 20, 20, 0.06);
+	}
+
+	&[data-theme='blue'] {
+		--theme-color-primary: var(--color-blue);
+		--theme-color-primary-rgb: var(--color-blue-rgb);
+		--theme-color-secondary: var(--color-white);
+		--theme-color-secondary-rgb: var(--color-white-rgb);
+		--theme-ink-rgb: var(--theme-color-secondary-rgb);
+		--page-wash-light: rgba(255, 255, 255, 0.1);
+		--page-wash-dark: rgba(0, 0, 0, 0.16);
+	}
+
+	&[data-theme='yellow'] {
+		--theme-color-primary: var(--color-accent);
+		--theme-color-primary-rgb: var(--color-accent-rgb);
+		--theme-color-secondary: var(--color-black);
+		--theme-color-secondary-rgb: var(--color-black-rgb);
+		--theme-ink-rgb: var(--theme-color-secondary-rgb);
+		--color-accent-text: var(--color-white);
+		--page-wash-light: rgba(255, 255, 255, 0.35);
+		--page-wash-dark: rgba(0, 0, 0, 0.08);
+	}
+
+	&[data-theme='red'] {
+		--theme-color-primary: var(--color-red);
+		--theme-color-primary-rgb: var(--color-red-rgb);
+		--theme-color-secondary: var(--color-white);
+		--theme-color-secondary-rgb: var(--color-white-rgb);
+		--theme-ink-rgb: var(--theme-color-secondary-rgb);
+		--page-wash-light: rgba(255, 255, 255, 0.1);
+		--page-wash-dark: rgba(0, 0, 0, 0.16);
 	}
 
 	position: relative;

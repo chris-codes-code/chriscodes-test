@@ -147,7 +147,9 @@
 		&__error-message {
 			grid-area: end;
 			color: rgba(var(--theme-ink-rgb), 0.5);
-			transition: color var(--theme-color-ease);
+			transition:
+				color var(--theme-color-ease),
+				opacity var(--transition-fast-ease);
 		}
 
 		&__input-wrapper {

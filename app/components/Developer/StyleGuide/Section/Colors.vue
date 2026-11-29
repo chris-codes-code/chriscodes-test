@@ -25,8 +25,22 @@
 			name: 'Dark',
 			variable: '--color-dark',
 			rgbVariable: '--color-dark-rgb',
-			hex: '#222522',
-			rgb: '34, 37, 34',
+			hex: '#141414',
+			rgb: '20, 20, 20',
+		},
+		{
+			name: 'Blue',
+			variable: '--color-blue',
+			rgbVariable: '--color-blue-rgb',
+			hex: '#0a2463',
+			rgb: '10, 36, 99',
+		},
+		{
+			name: 'Red',
+			variable: '--color-red',
+			rgbVariable: '--color-red-rgb',
+			hex: '#c1121f',
+			rgb: '193, 18, 31',
 		},
 	];
 

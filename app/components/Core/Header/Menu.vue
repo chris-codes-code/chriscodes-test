@@ -32,13 +32,18 @@
 				</PrimitiveLink>
 			</li>
 		</ul>
+
+		<CoreHeaderThemes />
 	</nav>
 </template>
 
 <style>
 	.CoreHeaderMenu {
 		display: flex;
+		flex-direction: column;
+		align-items: center;
 		justify-content: center;
+		gap: var(--space-md);
 
 		&__links {
 			display: flex;
