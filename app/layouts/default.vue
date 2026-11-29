@@ -44,6 +44,7 @@
 		/>
 
 		<div class="Layout__header">
+			1
 			<CoreHeader :links="navigation.links" />
 		</div>
 
