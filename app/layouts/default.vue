@@ -1,10 +1,10 @@
 <script setup>
-	import { lockBodyScroll, unlockBodyScroll } from '~/assets/animations/utils/body-scroll-lock';
+	// import { lockBodyScroll, unlockBodyScroll } from '~/assets/animations/utils/body-scroll-lock';
 
 	const { navigation, notification } = await useSiteContent();
 	const isDev = import.meta.dev;
 	const { theme } = useTheme();
-	const { isHeaderPanelOpen, closeAll } = useModal();
+	// const { isHeaderPanelOpen, closeAll } = useModal();
 
 	useHead(() => ({
 		bodyAttrs: {
@@ -12,22 +12,22 @@
 		},
 	}));
 
-	useCoreHeader();
+	// useCoreHeader();
 
-	const layoutClass = computed(() => ({
-		'Layout--panel-open': isHeaderPanelOpen.value,
-	}));
+	// const layoutClass = computed(() => ({
+	// 	'Layout--panel-open': isHeaderPanelOpen.value,
+	// }));
 
-	watch(isHeaderPanelOpen, (isOpen) => {
-		if (!import.meta.client) return;
+	// watch(isHeaderPanelOpen, (isOpen) => {
+	// 	if (!import.meta.client) return;
 
-		if (isOpen) lockBodyScroll();
-		else unlockBodyScroll();
-	});
+	// 	if (isOpen) lockBodyScroll();
+	// 	else unlockBodyScroll();
+	// });
 
-	onBeforeUnmount(() => {
-		if (isHeaderPanelOpen.value) unlockBodyScroll();
-	});
+	// onBeforeUnmount(() => {
+	// 	if (isHeaderPanelOpen.value) unlockBodyScroll();
+	// });
 </script>
 
 <template>
@@ -60,11 +60,11 @@
 
 		<!-- <CharacterCompanion /> -->
 
-		<div
+		<!-- <div
 			class="Layout__menuScrim"
 			:class="{ 'Layout__menuScrim--open': isHeaderPanelOpen }"
 			@click="closeAll"
-		/>
+		/> -->
 
 		<div
 			id="layout-overlay"
@@ -88,12 +88,12 @@
 			z-index: 10;
 			pointer-events: none;
 
-			.Layout--panel-open & {
+			/* .Layout--panel-open & {
 				z-index: 28;
-			}
+			} */
 		}
 
-		&__menuScrim {
+		/* &__menuScrim {
 			position: fixed;
 			z-index: 25;
 			inset: 0;
@@ -113,7 +113,7 @@
 				visibility: visible;
 				pointer-events: auto;
 			}
-		}
+		} */
 
 		&__content {
 			position: relative;
