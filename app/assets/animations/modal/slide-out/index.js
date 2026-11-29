@@ -25,11 +25,19 @@ const ensureInstance = (modal) => {
 
 	if (!instance) {
 		const { gsap } = getGSAP();
-		instance = { context: gsap.context(() => {}, modal), timeline: null };
+		instance = { context: gsap.context(() => {}, modal), pendingDone: null, timeline: null };
 		setInstance(modal, instance);
 	}
 
 	return instance;
+};
+
+const finishPending = (instance) => {
+	const pendingDone = instance.pendingDone;
+	instance.pendingDone = null;
+	instance.timeline?.kill();
+	instance.timeline = null;
+	pendingDone?.();
 };
 
 const runAnimation = (modal, done, { after, animate, before }) => {
@@ -38,13 +46,14 @@ const runAnimation = (modal, done, { after, animate, before }) => {
 	const { gsap } = getGSAP();
 	const instance = ensureInstance(modal);
 
-	instance.timeline?.kill();
-	instance.timeline = null;
+	finishPending(instance);
+	instance.pendingDone = done;
 
 	instance.context.add(() => {
 		instance.timeline = gsap.timeline({
 			onComplete: () => {
 				instance.timeline = null;
+				instance.pendingDone = null;
 				after?.();
 				done();
 			},
@@ -112,7 +121,9 @@ const animateModalSlideOut = {
 	cleanup: (modal) => {
 		if (!modal) return;
 
-		getInstance(modal)?.context?.revert();
+		const instance = getInstance(modal);
+		if (instance) finishPending(instance);
+		instance?.context?.revert();
 		deleteInstance(modal);
 		unlockBodyScroll();
 	},
