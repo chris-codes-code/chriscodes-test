@@ -101,15 +101,14 @@
 			position: absolute;
 			top: 0;
 			left: 50%;
-			translate: -50% 0;
 			width: calc(100% + 20px);
 			height: var(--core-header-container-height);
 			opacity: 0;
 			scale: 0.96;
-			transform: translate3d(0, 0, 0);
+			transform: translate3d(-50%, 0, 0);
 			backface-visibility: hidden;
 			transform-origin: top center;
-			border-radius: calc(var(--radius) + 4px);
+			border-radius: var(--radius);
 			border: 1px solid rgba(var(--theme-color-primary-rgb), 0.05);
 			transition:
 				height 0.5s var(--core-header-panel-spring),
