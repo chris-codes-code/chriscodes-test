@@ -74,8 +74,6 @@
 
 			<DeveloperGrid v-if="isDev" />
 		</div>
-
-		<div id="teleports" />
 	</div>
 </template>
 

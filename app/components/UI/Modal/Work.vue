@@ -22,7 +22,6 @@
 	<ModalOverlay
 		class="UIModalWork"
 		:is-open="isWorkOpen"
-		:teleport-to="false"
 		@close-modal="closeWork"
 	>
 		<template

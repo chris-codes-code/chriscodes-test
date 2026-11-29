@@ -6,7 +6,6 @@
 	<ModalOverlay
 		class="UIModalMasonry"
 		:is-open="isMasonryOpen"
-		:teleport-to="false"
 		@close-modal="closeMasonry"
 	>
 		<template

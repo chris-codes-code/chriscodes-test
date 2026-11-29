@@ -10,10 +10,6 @@
 			default: false,
 			type: Boolean,
 		},
-		teleportTo: {
-			default: '#teleports',
-			type: [String, Boolean],
-		},
 	});
 
 	const attrs = useAttrs();
@@ -53,58 +49,53 @@
 </script>
 
 <template>
-	<Teleport
-		:disabled="teleportTo === false"
-		:to="teleportTo || '#teleports'"
+	<Transition
+		:css="false"
+		@after-leave="animateModalOverlay.afterLeave"
+		@before-enter="animateModalOverlay.beforeEnter"
+		@enter="animateModalOverlay.onEnter"
+		@leave="animateModalOverlay.onLeave"
 	>
-		<Transition
-			:css="false"
-			@after-leave="animateModalOverlay.afterLeave"
-			@before-enter="animateModalOverlay.beforeEnter"
-			@enter="animateModalOverlay.onEnter"
-			@leave="animateModalOverlay.onLeave"
+		<div
+			v-if="isOpen"
+			class="ModalOverlay"
+			:class="attrs.class"
+			role="dialog"
+			aria-modal="true"
 		>
-			<div
-				v-if="isOpen"
-				class="ModalOverlay"
-				:class="attrs.class"
-				role="dialog"
-				aria-modal="true"
-			>
-				<PrimitiveButton
-					label="Close Modal"
-					class="ModalOverlay__overlay"
-					@click="emit('close-modal')"
-				/>
+			<PrimitiveButton
+				label="Close Modal"
+				class="ModalOverlay__overlay"
+				@click="emit('close-modal')"
+			/>
 
-				<div class="ModalOverlay__container">
-					<div class="ModalOverlay__tray --theme">
-						<div class="ModalOverlay__sections">
-							<div class="ModalOverlay__section ModalOverlay__section--header">
-								<PrimitiveButton
-									label="Close Modal"
-									class="ModalOverlay__close-button"
-									@click="emit('close-modal')"
-								>
-									<SVGIcon icon="close" />
-								</PrimitiveButton>
-							</div>
+			<div class="ModalOverlay__container">
+				<div class="ModalOverlay__tray --theme">
+					<div class="ModalOverlay__sections">
+						<div class="ModalOverlay__section ModalOverlay__section--header">
+							<PrimitiveButton
+								label="Close Modal"
+								class="ModalOverlay__close-button"
+								@click="emit('close-modal')"
+							>
+								<SVGIcon icon="close" />
+							</PrimitiveButton>
+						</div>
 
-							<div class="ModalOverlay__section ModalOverlay__section--main">
-								<div class="ModalOverlay__main">
-									<slot name="main" />
-								</div>
+						<div class="ModalOverlay__section ModalOverlay__section--main">
+							<div class="ModalOverlay__main">
+								<slot name="main" />
 							</div>
+						</div>
 
-							<div class="ModalOverlay__section ModalOverlay__section--footer">
-								<slot name="footer" />
-							</div>
+						<div class="ModalOverlay__section ModalOverlay__section--footer">
+							<slot name="footer" />
 						</div>
 					</div>
 				</div>
 			</div>
-		</Transition>
-	</Teleport>
+		</div>
+	</Transition>
 </template>
 
 <style>

@@ -56,6 +56,7 @@
 		v-if="rows.length"
 		ref="rootRef"
 		class="ContentWork"
+		:class="{ 'ContentWork--modal-open': isWorkOpen }"
 	>
 		<StyleTicker
 			v-for="(row, rowIndex) in rows"
@@ -90,6 +91,10 @@
 		display: flex;
 		flex-direction: column;
 		gap: var(--columns-gap-y);
+
+		&--modal-open &__entry {
+			opacity: 0.25;
+		}
 
 		&__entries {
 			transform: translate3d(0, 0, 0);
