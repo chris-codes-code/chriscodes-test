@@ -71,58 +71,56 @@
 </script>
 
 <template>
-	<ClientOnly>
-		<Teleport to="#layout-overlay">
-			<Transition
-				:css="false"
-				@after-leave="animateModalSlideOut.afterLeave"
-				@before-enter="animateModalSlideOut.beforeEnter"
-				@enter="animateModalSlideOut.onEnter"
-				@leave="animateModalSlideOut.onLeave"
+	<Teleport to="#layout-overlay">
+		<Transition
+			:css="false"
+			@after-leave="animateModalSlideOut.afterLeave"
+			@before-enter="animateModalSlideOut.beforeEnter"
+			@enter="animateModalSlideOut.onEnter"
+			@leave="animateModalSlideOut.onLeave"
+		>
+			<div
+				v-if="isOpen"
+				class="ModalSlideOut"
+				:class="[attrs.class, `ModalSlideOut--direction-${direction}`]"
+				:data-modal-direction="direction"
+				role="dialog"
+				aria-modal="true"
 			>
-				<div
-					v-if="isOpen"
-					class="ModalSlideOut"
-					:class="[attrs.class, `ModalSlideOut--direction-${direction}`]"
-					:data-modal-direction="direction"
-					role="dialog"
-					aria-modal="true"
-				>
-					<PrimitiveButton
-						label="Close Modal"
-						class="ModalSlideOut__overlay"
-						@click="emit('close-modal')"
-					/>
+				<PrimitiveButton
+					label="Close Modal"
+					class="ModalSlideOut__overlay"
+					@click="emit('close-modal')"
+				/>
 
-					<div class="ModalSlideOut__container">
-						<div class="ModalSlideOut__tray">
-							<div class="ModalSlideOut__sections">
-								<div class="ModalSlideOut__section ModalSlideOut__section--header">
-									<PrimitiveButton
-										label="Close Modal"
-										class="ModalSlideOut__close-button"
-										@click="emit('close-modal')"
-									>
-										<SVGIcon icon="close" />
-									</PrimitiveButton>
-								</div>
+				<div class="ModalSlideOut__container">
+					<div class="ModalSlideOut__tray">
+						<div class="ModalSlideOut__sections">
+							<div class="ModalSlideOut__section ModalSlideOut__section--header">
+								<PrimitiveButton
+									label="Close Modal"
+									class="ModalSlideOut__close-button"
+									@click="emit('close-modal')"
+								>
+									<SVGIcon icon="close" />
+								</PrimitiveButton>
+							</div>
 
-								<div class="ModalSlideOut__section ModalSlideOut__section--main">
-									<div class="ModalSlideOut__main">
-										<slot name="main" />
-									</div>
+							<div class="ModalSlideOut__section ModalSlideOut__section--main">
+								<div class="ModalSlideOut__main">
+									<slot name="main" />
 								</div>
+							</div>
 
-								<div class="ModalSlideOut__section ModalSlideOut__section--footer">
-									<slot name="footer" />
-								</div>
+							<div class="ModalSlideOut__section ModalSlideOut__section--footer">
+								<slot name="footer" />
 							</div>
 						</div>
 					</div>
 				</div>
-			</Transition>
-		</Teleport>
-	</ClientOnly>
+			</div>
+		</Transition>
+	</Teleport>
 </template>
 
 <style>

@@ -10,7 +10,7 @@ const tween = {
 	ease: config.ease.secondary,
 };
 
-const trayScale = 0.98;
+const offsetY = 10;
 
 const getElements = (modal) => ({
 	overlay: modal.querySelector('.ModalOverlay__overlay'),
@@ -66,7 +66,7 @@ const animateModalOverlay = {
 
 		instance.context.add(() => {
 			gsap.set(overlay, { opacity: 0 });
-			gsap.set(tray, { opacity: 0, scale: trayScale, transformOrigin: 'center center' });
+			gsap.set(tray, { opacity: 0, y: offsetY });
 		});
 	},
 
@@ -76,7 +76,7 @@ const animateModalOverlay = {
 			animate: ({ elements, timeline }) => {
 				const { overlay, tray } = elements;
 
-				timeline.to(overlay, { opacity: 1, ...tween }).to(tray, { opacity: 1, scale: 1, ...tween }, '<');
+				timeline.to(overlay, { opacity: 1, ...tween }).to(tray, { opacity: 1, y: 0, ...tween }, '<');
 			},
 			before: () => callbacks.onEnter?.(),
 		});
@@ -95,7 +95,7 @@ const animateModalOverlay = {
 			animate: ({ elements, timeline }) => {
 				const { overlay, tray } = elements;
 
-				timeline.to(overlay, { opacity: 0, ...tween }).to(tray, { opacity: 0, scale: trayScale, ...tween }, '<');
+				timeline.to(overlay, { opacity: 0, ...tween }).to(tray, { opacity: 0, y: offsetY, ...tween }, '<');
 			},
 			before: () => callbacks.onLeave?.(),
 		});

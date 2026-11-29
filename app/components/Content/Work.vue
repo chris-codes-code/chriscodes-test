@@ -10,7 +10,7 @@
 	const activeEntry = ref(null);
 	const isVideoReady = ref(false);
 
-	const hasVideo = computed(() => Boolean(activeEntry.value?.vimeo || activeEntry.value?.muxPlaybackId));
+	const hasVideo = computed(() => Boolean(activeEntry.value?.vimeo));
 
 	const markVideoReady = () => {
 		isVideoReady.value = true;
@@ -83,6 +83,7 @@
 			:key="`content-work-row-${rowIndex}`"
 			class="ContentWork__entries"
 			:direction="rowIndex % 2 === 0 ? 'left' : 'right'"
+			:paused="isModalOpen"
 			pause-on-hover
 			:speed="20"
 		>
@@ -134,7 +135,7 @@
 					</header>
 
 					<div
-						v-if="activeEntry.vimeo || activeEntry.muxPlaybackId || activeEntry.image"
+						v-if="activeEntry.vimeo || activeEntry.image"
 						class="ContentWork__detail-media"
 						:class="{ 'ContentWork__detail-media--video': hasVideo }"
 					>
@@ -147,15 +148,6 @@
 							allow="autoplay; fullscreen; picture-in-picture"
 							allowfullscreen
 							@load="onVimeoLoad"
-						/>
-
-						<MediaMuxPlayer
-							v-else-if="activeEntry.muxPlaybackId"
-							class="ContentWork__detail-video"
-							:playback-id="activeEntry.muxPlaybackId"
-							:poster="activeEntry.image?.src || null"
-							:title="activeEntry.title || ''"
-							@ready="markVideoReady"
 						/>
 
 						<MediaImageLazy

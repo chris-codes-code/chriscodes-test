@@ -8,6 +8,10 @@
 			default: false,
 			type: Boolean,
 		},
+		teleportTo: {
+			default: '#layout-overlay',
+			type: [String, Boolean],
+		},
 	});
 
 	const attrs = useAttrs();
@@ -66,7 +70,10 @@
 </script>
 
 <template>
-	<Teleport to="#layout-overlay">
+	<Teleport
+		:disabled="teleportTo === false"
+		:to="teleportTo || '#layout-overlay'"
+	>
 		<Transition
 			:css="false"
 			@after-leave="animateModalOverlay.afterLeave"
@@ -91,13 +98,15 @@
 					<div class="ModalOverlay__tray --theme">
 						<div class="ModalOverlay__sections">
 							<div class="ModalOverlay__section ModalOverlay__section--header">
-								<PrimitiveButton
-									label="Close Modal"
-									class="ModalOverlay__close-button"
-									@click="emit('close-modal')"
-								>
-									<SVGIcon icon="close" />
-								</PrimitiveButton>
+								<div class="ModalOverlay__header">
+									<PrimitiveButton
+										label="Close Modal"
+										class="ModalOverlay__close-button"
+										@click="emit('close-modal')"
+									>
+										<SVGIcon icon="close" />
+									</PrimitiveButton>
+								</div>
 							</div>
 
 							<div class="ModalOverlay__section ModalOverlay__section--main">
@@ -122,7 +131,7 @@
 
 	.ModalOverlay {
 		position: fixed;
-		z-index: 0;
+		z-index: 30;
 		inset: 0;
 		display: flex;
 		align-items: center;
@@ -136,12 +145,11 @@
 			z-index: 10;
 			inset: 0;
 			background-color: rgba(var(--theme-color-primary-rgb), 0.5);
-			backdrop-filter: blur(5px);
+			backdrop-filter: blur(3px);
 			transform: translate3d(0, 0, 0);
 			backface-visibility: hidden;
 			transform-style: preserve-3d;
 			will-change: opacity;
-			transition: background-color var(--theme-color-ease);
 		}
 
 		&__container {
@@ -158,10 +166,6 @@
 			width: 100%;
 			height: 100%;
 			overflow-y: auto;
-			border-radius: 20px;
-			corner-shape: squircle;
-			border: 1px solid rgba(var(--theme-color-secondary-rgb), 0.05);
-			box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
 			-webkit-overflow-scrolling: touch;
 			overscroll-behavior: none;
 			transform: translate3d(0, 0, 0);
@@ -208,21 +212,23 @@
 			}
 		}
 
+		&__header {
+			height: 100%;
+			width: 100%;
+		}
+
+		&__close-button {
+			display: block;
+			height: 100%;
+			padding: 0 var(--container-gutter);
+			margin-left: auto;
+		}
+
 		&__main {
 			display: flex;
 			flex-direction: column;
 			flex-grow: 1;
 			width: 100%;
-		}
-
-		&__close-button {
-			display: flex;
-			align-items: center;
-			justify-content: flex-end;
-			gap: var(--space-sm);
-			width: 100%;
-			height: 100%;
-			padding: var(--container-gutter);
 		}
 	}
 </style>

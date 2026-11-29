@@ -27,7 +27,6 @@ export default defineNuxtConfig({
 				},
 			],
 			link: [
-				{ crossorigin: 'anonymous', href: 'https://stream.mux.com', rel: 'preconnect' },
 				{ crossorigin: 'anonymous', href: 'https://www.datocms-assets.com', rel: 'preconnect' },
 				{
 					as: 'font',
@@ -180,11 +179,6 @@ export default defineNuxtConfig({
 		},
 		esbuild: {
 			legalComments: 'none',
-		},
-	},
-	vue: {
-		compilerOptions: {
-			isCustomElement: (tag) => tag === 'mux-player',
 		},
 	},
 });
