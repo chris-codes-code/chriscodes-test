@@ -45,7 +45,7 @@
 		/>
 
 		<div class="Layout__header">
-			<CoreHeader :links="navigation.links" />
+			<!-- <CoreHeader :links="navigation.links" /> -->
 		</div>
 
 		<div class="Layout__content">
