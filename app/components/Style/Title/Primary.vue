@@ -58,6 +58,7 @@
 			font: var(--font-heading);
 			font-size: calc(50svh - var(--core-header-height));
 			white-space: nowrap;
+			line-height: 1;
 
 			&::after {
 				content: '\00a0';

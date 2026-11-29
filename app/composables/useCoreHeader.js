@@ -1,3 +1,5 @@
+import { getIsAnchorScrolling } from '~/assets/animations/utils/anchor-scroll-state';
+
 export const coreHeaderContext = Symbol('coreHeaderContext');
 
 export function useCoreHeader() {
@@ -7,7 +9,7 @@ export function useCoreHeader() {
 	let previousY = 0;
 
 	const onScroll = () => {
-		if (isHeaderPanelOpen.value) {
+		if (isHeaderPanelOpen.value || getIsAnchorScrolling()) {
 			isVisible.value = true;
 			previousY = window.scrollY;
 			return;

@@ -1,9 +1,8 @@
 <script setup>
 	import { prefersNativeScroll, prefersReducedMotion } from '~/assets/animations/utils/reduced-motion';
 
-	const enabled = !prefersReducedMotion();
-	const useImage = prefersNativeScroll();
-	const trackPointer = !useImage;
+	const useImage = prefersReducedMotion();
+	const trackPointer = !useImage && !prefersNativeScroll();
 
 	const canvasRef = ref(null);
 	const isReady = ref(false);
@@ -33,7 +32,7 @@
 		});
 	};
 
-	if (enabled && !useImage) {
+	if (!useImage) {
 		watch(canvasRef, (canvas) => {
 			if (!canvas || companion) return;
 
@@ -56,7 +55,6 @@
 
 <template>
 	<div
-		v-if="enabled"
 		aria-hidden="true"
 		class="CharacterCompanion"
 		:class="{

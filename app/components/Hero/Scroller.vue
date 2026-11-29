@@ -6,8 +6,8 @@
 	onMounted(async () => {
 		if (!rootRef.value) return;
 
-		// animation = (await import('~/assets/animations/intro/landing.js')).animateLandingIntro;
-		// animation.init(rootRef.value);
+		animation = (await import('~/assets/animations/intro/landing.js')).animateLandingIntro;
+		animation.init(rootRef.value);
 	});
 
 	onBeforeUnmount(() => {
@@ -53,8 +53,8 @@
 		transform-origin: 50% 30%;
 
 		.StyleTitlePrimary {
-			/* -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
-			mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent); */
+			-webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+			mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
 		}
 
 		&__region {

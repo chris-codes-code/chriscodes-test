@@ -107,10 +107,10 @@
 
 	.FormInput {
 		--form-input-width: 100%;
-		--form-input-border-color: rgba(var(--theme-ink-rgb), 0.05);
-		--form-input-border-color-focus: rgba(var(--theme-ink-rgb), 0.15);
+		--form-input-border-color: rgba(var(--theme-ink-rgb), 0.1);
+		--form-input-border-color-focus: rgba(var(--theme-ink-rgb), 0.2);
 		--form-input-hover: rgba(var(--theme-ink-rgb), 0.05);
-		--form-input-radius: 16px;
+		--form-input-radius: var(--radius);
 
 		&--width-half {
 			@media (--screen-desktop) {
@@ -138,7 +138,6 @@
 			font-size: 13px;
 			line-height: 1;
 			white-space: nowrap;
-			transition: color var(--theme-color-ease);
 
 			&:is(label) {
 				cursor: pointer;
@@ -189,7 +188,6 @@
 			outline: none;
 			transition:
 				background-color var(--transition-fast-ease),
-				color var(--theme-color-ease),
 				border-color var(--theme-color-ease);
 			font-size: 13px;
 

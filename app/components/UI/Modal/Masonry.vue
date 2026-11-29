@@ -67,7 +67,7 @@
 		&__detail-media {
 			width: 100%;
 			aspect-ratio: 16 / 9;
-			border-radius: 20px;
+			border-radius: var(--radius);
 			corner-shape: squircle;
 			outline: 1px solid rgba(var(--theme-color-secondary-rgb), 0.05);
 			overflow: hidden;

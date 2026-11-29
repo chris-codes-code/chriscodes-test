@@ -1,0 +1,11 @@
+:root {
+	--radius-standard: 8px;
+	--radius-large: 16px;
+	--radius: var(--radius-standard);
+}
+
+@media (orientation: landscape) {
+	:root {
+		--radius: var(--radius-large);
+	}
+}

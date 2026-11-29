@@ -6,6 +6,11 @@ html {
 	font-size: var(--font-size-base);
 }
 
+#teleports {
+	position: relative;
+	z-index: 30;
+}
+
 body {
 	&[data-theme='dark'] {
 		--theme-color-primary: var(--color-dark);

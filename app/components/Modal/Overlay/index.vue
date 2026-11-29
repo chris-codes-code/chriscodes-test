@@ -10,6 +10,10 @@
 			default: false,
 			type: Boolean,
 		},
+		teleportTo: {
+			default: '#teleports',
+			type: [String, Boolean],
+		},
 	});
 
 	const attrs = useAttrs();
@@ -49,53 +53,58 @@
 </script>
 
 <template>
-	<Transition
-		:css="false"
-		@after-leave="animateModalOverlay.afterLeave"
-		@before-enter="animateModalOverlay.beforeEnter"
-		@enter="animateModalOverlay.onEnter"
-		@leave="animateModalOverlay.onLeave"
+	<Teleport
+		:disabled="teleportTo === false"
+		:to="teleportTo || '#teleports'"
 	>
-		<div
-			v-if="isOpen"
-			class="ModalOverlay"
-			:class="attrs.class"
-			role="dialog"
-			aria-modal="true"
+		<Transition
+			:css="false"
+			@after-leave="animateModalOverlay.afterLeave"
+			@before-enter="animateModalOverlay.beforeEnter"
+			@enter="animateModalOverlay.onEnter"
+			@leave="animateModalOverlay.onLeave"
 		>
-			<PrimitiveButton
-				label="Close Modal"
-				class="ModalOverlay__overlay"
-				@click="emit('close-modal')"
-			/>
+			<div
+				v-if="isOpen"
+				class="ModalOverlay"
+				:class="attrs.class"
+				role="dialog"
+				aria-modal="true"
+			>
+				<PrimitiveButton
+					label="Close Modal"
+					class="ModalOverlay__overlay"
+					@click="emit('close-modal')"
+				/>
 
-			<div class="ModalOverlay__container">
-				<div class="ModalOverlay__tray --theme">
-					<div class="ModalOverlay__sections">
-						<div class="ModalOverlay__section ModalOverlay__section--header">
-							<PrimitiveButton
-								label="Close Modal"
-								class="ModalOverlay__close-button"
-								@click="emit('close-modal')"
-							>
-								<SVGIcon icon="close" />
-							</PrimitiveButton>
-						</div>
-
-						<div class="ModalOverlay__section ModalOverlay__section--main">
-							<div class="ModalOverlay__main">
-								<slot name="main" />
+				<div class="ModalOverlay__container">
+					<div class="ModalOverlay__tray --theme">
+						<div class="ModalOverlay__sections">
+							<div class="ModalOverlay__section ModalOverlay__section--header">
+								<PrimitiveButton
+									label="Close Modal"
+									class="ModalOverlay__close-button"
+									@click="emit('close-modal')"
+								>
+									<SVGIcon icon="close" />
+								</PrimitiveButton>
 							</div>
-						</div>
 
-						<div class="ModalOverlay__section ModalOverlay__section--footer">
-							<slot name="footer" />
+							<div class="ModalOverlay__section ModalOverlay__section--main">
+								<div class="ModalOverlay__main">
+									<slot name="main" />
+								</div>
+							</div>
+
+							<div class="ModalOverlay__section ModalOverlay__section--footer">
+								<slot name="footer" />
+							</div>
 						</div>
 					</div>
 				</div>
 			</div>
-		</div>
-	</Transition>
+		</Transition>
+	</Teleport>
 </template>
 
 <style>
@@ -110,18 +119,19 @@
 		justify-content: center;
 		width: 100%;
 		height: 100vh;
+		height: 100dvh;
 
 		&__overlay {
 			position: absolute;
 			z-index: 10;
 			inset: 0;
-			/* background-color: rgba(var(--theme-color-primary-rgb), 0.5); */
-			/* backdrop-filter: blur(5px); */
-			/* transform: translate3d(0, 0, 0); */
-			/* backface-visibility: hidden; */
-			/* transform-style: preserve-3d; */
-			/* will-change: opacity; */
-			/* transition: background-color var(--theme-color-ease); */
+			background-color: rgba(var(--theme-color-primary-rgb), 0.5);
+			backdrop-filter: blur(5px);
+			transform: translate3d(0, 0, 0);
+			backface-visibility: hidden;
+			transform-style: preserve-3d;
+			will-change: opacity;
+			transition: background-color var(--theme-color-ease);
 		}
 
 		&__container {
@@ -138,16 +148,16 @@
 			width: 100%;
 			height: 100%;
 			overflow: auto;
-			border-radius: 20px;
-			/* corner-shape: squircle; */
-			/* border: 1px solid rgba(var(--theme-color-secondary-rgb), 0.05); */
-			/* box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); */
+			border-radius: var(--radius);
+			corner-shape: squircle;
+			border: 1px solid rgba(var(--theme-color-secondary-rgb), 0.05);
+			box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
 			-webkit-overflow-scrolling: touch;
 			overscroll-behavior: none;
-			/* transform: translate3d(0, 0, 0); */
-			/* backface-visibility: hidden; */
-			/* transform-style: preserve-3d; */
-			/* will-change: transform; */
+			transform: translate3d(0, 0, 0);
+			backface-visibility: hidden;
+			transform-style: preserve-3d;
+			will-change: transform;
 		}
 
 		&__sections {
@@ -161,6 +171,7 @@
 		&__section {
 			&--header,
 			&--footer {
+				position: sticky;
 				z-index: 20;
 				display: flex;
 				align-items: center;
@@ -168,6 +179,7 @@
 			}
 
 			&--header {
+				top: 0;
 				height: var(--core-header-height);
 			}
 

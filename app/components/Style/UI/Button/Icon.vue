@@ -30,7 +30,7 @@
 		color: inherit;
 		background-color: transparent;
 		border: 1px solid var(--style-ui-button-icon-hover);
-		border-radius: 16px;
+		border-radius: var(--radius);
 		corner-shape: squircle;
 		/* Don't transition color here — parent (e.g. header island) already does.
 		   Double color transitions lag badly on mobile Safari. */

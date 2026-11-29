@@ -1,45 +1,47 @@
 <script setup>
-	// import { scrollToTop } from '~/assets/animations/utils/scroll-to-anchor';
+	import { scrollToTop } from '~/assets/animations/utils/scroll-to-anchor';
 
-	// const route = useRoute();
-	// const router = useRouter();
-	// const { isVisible } = useCoreHeaderContext();
-	// const { isHeaderPanelOpen, closeAll } = useModal();
+	const route = useRoute();
+	const router = useRouter();
+	const { isVisible } = useCoreHeaderContext();
+	const { isHeaderPanelOpen, closeAll } = useModal();
 
-	// defineProps({
-	// 	links: {
-	// 		default: null,
-	// 		type: Array,
-	// 	},
-	// });
+	defineProps({
+		links: {
+			default: null,
+			type: Array,
+		},
+	});
 
-	// watch(
-	// 	() => route.fullPath,
-	// 	() => closeAll(),
-	// );
+	watch(
+		() => route.fullPath,
+		() => closeAll(),
+	);
 
-	// const onLogoClick = (event) => {
-	// 	closeAll();
+	const onLogoClick = (event) => {
+		closeAll();
 
-	// 	if (route.path !== '/') return;
+		if (route.path !== '/') return;
 
-	// 	event.preventDefault();
+		event.preventDefault();
 
-	// 	if (route.hash) router.push({ path: '/' });
+		if (route.hash) router.push({ path: '/' });
 
-	// 	scrollToTop();
-	// };
+		scrollToTop();
+	};
 
-	// const classObj = computed(() => ({
-	// 	'CoreHeader--hidden': !isVisible.value,
-	// 	'CoreHeader--panel-open': isHeaderPanelOpen.value,
-	// }));
+	const classObj = computed(() => ({
+		'CoreHeader--hidden': !isVisible.value,
+		'CoreHeader--panel-open': isHeaderPanelOpen.value,
+	}));
 </script>
 
 <template>
-	<header class="CoreHeadersss">
-		Header
-		<!-- <div class="CoreHeader__main">
+	<header
+		class="CoreHeader"
+		:class="classObj"
+	>
+		<div class="CoreHeader__main">
 			<BlockContainer>
 				<div class="CoreHeader__container">
 					<div class="CoreHeader__island">
@@ -75,6 +77,7 @@
 								<PrimitiveLink
 									label="Home"
 									:url="'/'"
+									@click="onLogoClick"
 								>
 									<SVGIcon
 										class="CoreHeader__logo"
@@ -90,15 +93,16 @@
 					</div>
 				</div>
 			</BlockContainer>
-		</div> -->
+		</div>
 	</header>
 </template>
 
 <style>
-	/* @import '~/assets/layout/css/media-queries.css'; */
+	@import '~/assets/layout/css/media-queries.css';
 
 	.CoreHeader {
-		/* --core-header-container-height: 50px;
+		--core-header-container-height: 50px;
+		--core-header-inset: 4px;
 		--core-header-scale: 1;
 		--core-header-opacity: 1;
 		--core-header-ease: var(--transition-ease-out);
@@ -120,7 +124,7 @@
 			z-index: 0;
 			inset: 0;
 			background-color: rgba(var(--theme-color-primary-rgb), 0.5);
-			border-radius: 20px;
+			border-radius: calc(var(--radius) + var(--core-header-inset));
 			outline: 1px solid rgba(var(--theme-color-secondary-rgb), 0.05);
 			overflow: hidden;
 			corner-shape: squircle;
@@ -163,7 +167,7 @@
 			z-index: 1;
 			display: flex;
 			gap: var(--space-sm);
-			padding: 4px;
+			padding: var(--core-header-inset);
 			height: var(--core-header-container-height);
 			width: 100%;
 			max-width: 400px;
@@ -223,6 +227,6 @@
 			max-height: 15px;
 			position: relative;
 			top: -1px;
-		} */
+		}
 	}
 </style>

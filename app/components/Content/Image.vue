@@ -17,8 +17,8 @@
 	onMounted(async () => {
 		if (!rootRef.value) return;
 
-		// animation = (await import('~/assets/animations/scroll/image.js')).animateContentImage;
-		// animation.init(rootRef.value);
+		animation = (await import('~/assets/animations/scroll/image.js')).animateContentImage;
+		animation.init(rootRef.value);
 	});
 
 	onBeforeUnmount(() => {

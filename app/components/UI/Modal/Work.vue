@@ -102,8 +102,8 @@
 		&__detail {
 			display: flex;
 			flex-direction: column;
-			width: 100%;
-			max-width: var(--content-width-md);
+			width: column-width(6);
+			max-width: 100%;
 			margin: 0 auto;
 			padding: 0 var(--container-gutter) var(--space-xl);
 		}
@@ -137,7 +137,7 @@
 			position: relative;
 			width: 100%;
 			aspect-ratio: 16 / 9;
-			border-radius: 20px;
+			border-radius: var(--radius);
 			corner-shape: squircle;
 			overflow: hidden;
 			transition: outline-color var(--theme-color-ease);

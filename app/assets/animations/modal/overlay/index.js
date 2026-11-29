@@ -1,6 +1,7 @@
 import { config } from '~/assets/animations/config';
 import { createElementInstanceStore } from '~/assets/animations/utils/create-element-instance-store.js';
 import { getGSAP } from '~/assets/animations/utils/gsap-loader';
+import { lockBodyScroll, unlockBodyScroll } from '~/assets/animations/utils/body-scroll-lock';
 
 const { deleteInstance, getInstance, setInstance } = createElementInstanceStore();
 
@@ -9,7 +10,7 @@ const tween = {
 	ease: config.ease.secondary,
 };
 
-const offsetY = 10;
+const fromScale = 0.98;
 
 const getElements = (modal) => ({
 	overlay: modal.querySelector('.ModalOverlay__overlay'),
@@ -66,6 +67,8 @@ const animateModalOverlay = {
 	beforeEnter: (modal) => {
 		if (!modal) return;
 
+		lockBodyScroll();
+
 		const { gsap } = getGSAP();
 		gsap.ticker.wake();
 		const instance = ensureInstance(modal);
@@ -73,7 +76,7 @@ const animateModalOverlay = {
 
 		instance.context.add(() => {
 			gsap.set(overlay, { opacity: 0 });
-			gsap.set(tray, { opacity: 0, y: offsetY });
+			gsap.set(tray, { opacity: 0, scale: fromScale, transformOrigin: '50% 50%' });
 		});
 	},
 
@@ -83,7 +86,7 @@ const animateModalOverlay = {
 			animate: ({ elements, timeline }) => {
 				const { overlay, tray } = elements;
 
-				timeline.to(overlay, { opacity: 1, ...tween }).to(tray, { opacity: 1, y: 0, ...tween }, '<');
+				timeline.to(overlay, { opacity: 1, ...tween }).to(tray, { opacity: 1, scale: 1, ...tween }, '<');
 			},
 			before: () => callbacks.onEnter?.(),
 		});
@@ -102,7 +105,7 @@ const animateModalOverlay = {
 			animate: ({ elements, timeline }) => {
 				const { overlay, tray } = elements;
 
-				timeline.to(overlay, { opacity: 0, ...tween }).to(tray, { opacity: 0, y: offsetY, ...tween }, '<');
+				timeline.to(overlay, { opacity: 0, ...tween }).to(tray, { opacity: 0, scale: fromScale, ...tween }, '<');
 			},
 			before: () => callbacks.onLeave?.(),
 		});
@@ -115,6 +118,7 @@ const animateModalOverlay = {
 		if (instance) finishPending(instance);
 		instance?.context?.revert();
 		deleteInstance(modal);
+		unlockBodyScroll();
 	},
 };
 

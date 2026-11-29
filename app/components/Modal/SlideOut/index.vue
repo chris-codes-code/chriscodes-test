@@ -162,7 +162,7 @@
 			z-index: 10;
 			inset: 0;
 			background-color: rgba(var(--color-black-rgb), 0.5);
-			/* backdrop-filter: blur(5px); */
+			backdrop-filter: blur(5px);
 		}
 
 		&__container {
@@ -200,6 +200,7 @@
 		&__section {
 			&--header,
 			&--footer {
+				position: sticky;
 				z-index: 20;
 				display: flex;
 				align-items: center;
@@ -207,6 +208,7 @@
 			}
 
 			&--header {
+				top: 0;
 				height: var(--core-header-height);
 			}
 

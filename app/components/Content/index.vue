@@ -49,7 +49,7 @@
 		/* margin-top: 30px; */
 
 		&__section + &__section {
-			margin-top: var(--space-xl);
+			padding-top: var(--space-xl);
 		}
 	}
 </style>

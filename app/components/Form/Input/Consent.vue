@@ -107,7 +107,7 @@
 			height: 1.25rem;
 			background-color: transparent;
 			border: 1px solid var(--form-input-border-color);
-			border-radius: 6px;
+			border-radius: var(--radius-standard);
 			corner-shape: squircle;
 			transition:
 				background-color var(--transition-fast-ease),

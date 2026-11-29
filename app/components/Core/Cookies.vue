@@ -70,7 +70,7 @@
 		&__panel {
 			position: relative;
 			max-width: var(--content-width-sm);
-			border-radius: 20px;
+			border-radius: var(--radius);
 			corner-shape: squircle;
 			outline: 1px solid rgba(var(--theme-color-primary-rgb), 0.05);
 			box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);

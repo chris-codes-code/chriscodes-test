@@ -23,8 +23,8 @@
 	onMounted(async () => {
 		if (!rootRef.value) return;
 
-		// animation = (await import('~/assets/animations/scroll/masonry.js')).animateContentMasonry;
-		// animation.init(rootRef.value);
+		animation = (await import('~/assets/animations/scroll/masonry.js')).animateContentMasonry;
+		animation.init(rootRef.value);
 	});
 
 	onBeforeUnmount(() => {
@@ -68,32 +68,38 @@
 							v-bind="item.image"
 						/>
 
-						<h3
-							v-if="item.title"
-							class="ContentMasonry__title type-heading type-heading--h3"
-						>
-							{{ item.title }}
-						</h3>
+						<div class="ContentMasonry__content">
+							<h3
+								v-if="item.title"
+								class="ContentMasonry__title type-heading type-heading--h3"
+							>
+								{{ item.title }}
+							</h3>
 
-						<StyleText
-							v-if="item.text"
-							class="ContentMasonry__text"
-						>
-							<PrimitiveHTML :html="item.text" />
-						</StyleText>
+							<StyleText
+								v-if="item.text"
+								class="ContentMasonry__text"
+							>
+								<PrimitiveHTML :html="item.text" />
+							</StyleText>
 
-						<PrimitiveButton
-							v-if="item.body"
-							class="ContentMasonry__read-more"
-							:label="`Read more: ${item.title}`"
-							@click="openItem(item)"
-						>
-							<StyleUIButton>Read more</StyleUIButton>
-						</PrimitiveButton>
+							<PrimitiveButton
+								v-if="item.body"
+								class="ContentMasonry__read-more"
+								:label="`Read more: ${item.title}`"
+								@click="openItem(item)"
+							>
+								<StyleUIButton>Read more</StyleUIButton>
+							</PrimitiveButton>
+						</div>
 					</article>
 				</UIMasonryItem>
 			</UIMasonry>
 		</BlockContainer>
+
+		<ClientOnly>
+			<UIModalMasonry />
+		</ClientOnly>
 	</div>
 </template>
 
@@ -130,10 +136,21 @@
 			width: 100%;
 			height: auto;
 			overflow: hidden;
-			border-radius: 20px;
+			border-radius: var(--radius);
 			corner-shape: squircle;
 			outline: 1px solid rgba(var(--theme-color-secondary-rgb), 0.05);
 			transition: outline-color var(--theme-color-ease);
+		}
+
+		&__content {
+			display: flex;
+			flex-direction: column;
+			gap: var(--space-sm);
+			padding: var(--space-sm);
+
+			@media (--screen-tablet-min) {
+				padding: var(--space-sm) var(--space-md) var(--space-sm);
+			}
 		}
 
 		&__title {

@@ -1,10 +1,10 @@
 <script setup>
-	// import { lockBodyScroll, unlockBodyScroll } from '~/assets/animations/utils/body-scroll-lock';
+	import { lockBodyScroll, unlockBodyScroll } from '~/assets/animations/utils/body-scroll-lock';
 
 	const { navigation, notification } = await useSiteContent();
 	const isDev = import.meta.dev;
 	const { theme } = useTheme();
-	// const { isHeaderPanelOpen, closeAll } = useModal();
+	const { isHeaderPanelOpen, closeAll } = useModal();
 
 	useHead(() => ({
 		bodyAttrs: {
@@ -12,27 +12,28 @@
 		},
 	}));
 
-	// useCoreHeader();
+	useCoreHeader();
 
-	// const layoutClass = computed(() => ({
-	// 	'Layout--panel-open': isHeaderPanelOpen.value,
-	// }));
+	const layoutClass = computed(() => ({
+		'Layout--panel-open': isHeaderPanelOpen.value,
+	}));
 
-	// watch(isHeaderPanelOpen, (isOpen) => {
-	// 	if (!import.meta.client) return;
+	watch(isHeaderPanelOpen, (isOpen) => {
+		if (!import.meta.client) return;
 
-	// 	if (isOpen) lockBodyScroll();
-	// 	else unlockBodyScroll();
-	// });
+		if (isOpen) lockBodyScroll();
+		else unlockBodyScroll();
+	});
 
-	// onBeforeUnmount(() => {
-	// 	if (isHeaderPanelOpen.value) unlockBodyScroll();
-	// });
+	onBeforeUnmount(() => {
+		if (isHeaderPanelOpen.value) unlockBodyScroll();
+	});
 </script>
 
 <template>
 	<div
 		class="Layout"
+		:class="layoutClass"
 		:style="{
 			'--core-notification-height': notification?.text ? '40px' : '0px',
 		}"
@@ -44,7 +45,6 @@
 		/>
 
 		<div class="Layout__header">
-			5
 			<CoreHeader :links="navigation.links" />
 		</div>
 
@@ -60,21 +60,19 @@
 
 		<!-- <CharacterCompanion /> -->
 
-		<!-- <div
+		<div
 			class="Layout__menuScrim"
 			:class="{ 'Layout__menuScrim--open': isHeaderPanelOpen }"
 			@click="closeAll"
-		/> -->
+		/>
 
 		<div class="Layout__overlay">
-			<UIModalWork />
-
-			<UIModalMasonry />
-
 			<!-- <CoreCookies /> -->
 
 			<DeveloperGrid v-if="isDev" />
 		</div>
+
+		<div id="teleports" />
 	</div>
 </template>
 
@@ -84,17 +82,17 @@
 		--core-total-header-height: calc(var(--core-header-height) + var(--core-notification-height));
 
 		&__header {
-			/* position: sticky;
+			position: sticky;
 			top: 0;
 			z-index: 10;
-			pointer-events: none; */
+			pointer-events: none;
 
-			/* .Layout--panel-open & {
+			.Layout--panel-open & {
 				z-index: 28;
-			} */
+			}
 		}
 
-		/* &__menuScrim {
+		&__menuScrim {
 			position: fixed;
 			z-index: 25;
 			inset: 0;
@@ -114,7 +112,7 @@
 				visibility: visible;
 				pointer-events: auto;
 			}
-		} */
+		}
 
 		&__content {
 			position: relative;

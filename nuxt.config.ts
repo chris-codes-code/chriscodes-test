@@ -118,13 +118,13 @@ export default defineNuxtConfig({
 			'postcss-custom-media': {},
 			'postcss-functions': {
 				functions: {
-					// Match BlockColumns slot width outside the component:
-					// each slot is column-width + gap-x (padding-left model).
-					// column-width(3) → calc(3 * (var(--column-width) + var(--columns-gap-x)))
+					// Match fluid-infinite BlockColumns content width (site default).
+					// Parent slot = (content + gap) / columns; subtract one gap for padding-left.
+					// Use fluid gutter/gap tokens — :root scaled ones diverge (~3–4px at 2 cols).
 					'column-width': (count: string | number) => {
 						const n = Number(count);
 						if (!Number.isFinite(n) || n <= 0) return '100%';
-						return `calc(${n} * (var(--column-width) + var(--columns-gap-x)))`;
+						return `calc((100vw - var(--container-gutter-fluid) * 2 + var(--columns-gap-x-fluid)) / var(--columns) * ${n} - var(--columns-gap-x-fluid))`;
 					},
 				},
 			},

@@ -71,8 +71,28 @@ export function createCursorCompanion(canvas, { onReady, trackPointer = true } =
 		glance = null;
 	}
 
+	function pickWanderLook() {
+		if (Math.random() < 0.4) {
+			cursorYaw = 0;
+			cursorPitch = 0;
+			return;
+		}
+
+		cursorYaw = (Math.random() * 2 - 1) * MAX_LOOK_YAW * 0.55;
+		cursorPitch = (Math.random() * 2 - 1) * MAX_LOOK_PITCH * 0.4;
+	}
+
 	function glanceTarget(now) {
-		if (!trackPointer) return { yaw: 0, pitch: 0 };
+		if (!trackPointer) {
+			if (!glance || now - glanceStart > glanceHold) {
+				glance = 'wander';
+				glanceStart = now;
+				glanceHold = 2.6 + Math.random() * 2.4;
+				pickWanderLook();
+			}
+
+			return { yaw: cursorYaw, pitch: cursorPitch };
+		}
 
 		if (now - lastMoveAt < stillDelay) return { yaw: cursorYaw, pitch: cursorPitch };
 
