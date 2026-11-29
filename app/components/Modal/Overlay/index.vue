@@ -110,19 +110,19 @@
 		justify-content: center;
 		width: 100%;
 		height: 100vh;
-		height: 100dvh;
+		/* height: 100dvh; */
 
 		&__overlay {
 			position: absolute;
 			z-index: 10;
 			inset: 0;
 			background-color: rgba(var(--theme-color-primary-rgb), 0.5);
-			backdrop-filter: blur(5px);
-			transform: translate3d(0, 0, 0);
-			backface-visibility: hidden;
-			transform-style: preserve-3d;
-			will-change: opacity;
-			transition: background-color var(--theme-color-ease);
+			/* backdrop-filter: blur(5px); */
+			/* transform: translate3d(0, 0, 0); */
+			/* backface-visibility: hidden; */
+			/* transform-style: preserve-3d; */
+			/* will-change: opacity; */
+			/* transition: background-color var(--theme-color-ease); */
 		}
 
 		&__container {
@@ -138,17 +138,17 @@
 			position: relative;
 			width: 100%;
 			height: 100%;
-			overflow-y: auto;
+			overflow: auto;
 			border-radius: 20px;
-			corner-shape: squircle;
-			border: 1px solid rgba(var(--theme-color-secondary-rgb), 0.05);
-			box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+			/* corner-shape: squircle; */
+			/* border: 1px solid rgba(var(--theme-color-secondary-rgb), 0.05); */
+			/* box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); */
 			-webkit-overflow-scrolling: touch;
 			overscroll-behavior: none;
-			transform: translate3d(0, 0, 0);
-			backface-visibility: hidden;
-			transform-style: preserve-3d;
-			will-change: transform;
+			/* transform: translate3d(0, 0, 0); */
+			/* backface-visibility: hidden; */
+			/* transform-style: preserve-3d; */
+			/* will-change: transform; */
 		}
 
 		&__sections {
