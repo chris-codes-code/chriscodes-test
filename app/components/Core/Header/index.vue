@@ -1,4 +1,5 @@
 <script setup>
+	import { lockBodyScroll, unlockBodyScroll } from '~/assets/animations/utils/body-scroll-lock';
 	import { scrollToTop } from '~/assets/animations/utils/scroll-to-anchor';
 
 	const route = useRoute();
@@ -17,6 +18,17 @@
 		() => route.fullPath,
 		() => closeAll(),
 	);
+
+	watch(isHeaderPanelOpen, (isOpen) => {
+		if (!import.meta.client) return;
+
+		if (isOpen) lockBodyScroll();
+		else unlockBodyScroll();
+	});
+
+	onBeforeUnmount(() => {
+		if (isHeaderPanelOpen.value) unlockBodyScroll();
+	});
 
 	const onLogoClick = (event) => {
 		closeAll();
@@ -41,6 +53,12 @@
 		class="CoreHeader"
 		:class="classObj"
 	>
+		<div
+			class="CoreHeader__scrim"
+			:class="{ 'CoreHeader__scrim--open': isHeaderPanelOpen }"
+			@click="closeAll"
+		/>
+
 		<div class="CoreHeader__main">
 			<BlockContainer>
 				<div class="CoreHeader__container">
@@ -114,8 +132,31 @@
 			--core-header-opacity: 0;
 		}
 
+		&__scrim {
+			position: fixed;
+			z-index: 0;
+			inset: 0;
+			background-color: rgba(var(--theme-color-primary-rgb), 0.5);
+			backdrop-filter: blur(5px);
+			transform: translate3d(0, 0, 0);
+			opacity: 0;
+			visibility: hidden;
+			pointer-events: none;
+			transition:
+				background-color var(--theme-color-ease),
+				opacity 0.3s cubic-bezier(0, 0, 0.2, 1),
+				visibility 0.3s cubic-bezier(0, 0, 0.2, 1);
+
+			&--open {
+				opacity: 1;
+				visibility: visible;
+				pointer-events: auto;
+			}
+		}
+
 		&__main {
 			position: relative;
+			z-index: 1;
 			pointer-events: auto;
 		}
 
