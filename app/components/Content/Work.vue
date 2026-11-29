@@ -50,12 +50,10 @@
 			if (active instanceof HTMLElement) active.blur();
 		}
 
-		workAnimation?.out?.(rootRef.value);
 		activeEntry.value = entry;
 	};
 
 	const closeEntry = () => {
-		workAnimation?.in?.(rootRef.value);
 		activeEntry.value = null;
 	};
 </script>

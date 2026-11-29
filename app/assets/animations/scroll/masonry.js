@@ -7,9 +7,8 @@ const { deleteInstance, getInstance, setInstance } = createElementInstanceStore(
 
 const from = {
 	opacity: 0,
-	y: 56,
-	scale: 0.94,
-	filter: 'blur(6px)',
+	y: 25,
+	scale: 1,
 	transformOrigin: '50% 80%',
 };
 
@@ -17,7 +16,6 @@ const to = {
 	opacity: 1,
 	y: 0,
 	scale: 1,
-	filter: 'blur(0px)',
 };
 
 const ensureInstance = (root) => {
@@ -46,10 +44,10 @@ const animateContentMasonry = {
 			gsap.set(items, from);
 			gsap.to(items, {
 				...to,
-				duration: config.duration.reveal,
+				duration: config.duration.reveal * 0.75,
 				ease: config.ease.reveal,
 				stagger: {
-					amount: 0.55,
+					amount: 0.35,
 					from: 'start',
 					ease: 'power1.out',
 				},

@@ -9,10 +9,10 @@ const rowsOf = (root) => root.querySelectorAll('.ContentWork__entries');
 
 const from = {
 	opacity: 0,
-	y: 72,
-	scale: 0.96,
-	filter: 'blur(8px)',
+	y: 75,
+	scale: 0.95,
 	transformOrigin: '50% 80%',
+	filter: 'blur(10px)',
 };
 
 const to = {
@@ -27,11 +27,7 @@ const ensureInstance = (root) => {
 
 	if (!instance) {
 		const { gsap } = getGSAP();
-		instance = {
-			context: gsap.context(() => {}, root),
-			modalTween: null,
-			scrollTween: null,
-		};
+		instance = { context: gsap.context(() => {}, root) };
 		setInstance(root, instance);
 	}
 
@@ -50,7 +46,7 @@ const animateContentWork = {
 
 		instance.context.add(() => {
 			gsap.set(rows, from);
-			instance.scrollTween = gsap.to(rows, {
+			gsap.to(rows, {
 				...to,
 				duration: config.duration.reveal,
 				ease: config.ease.reveal,
@@ -60,64 +56,10 @@ const animateContentWork = {
 		});
 	},
 
-	out(root) {
-		if (!root) return;
-
-		const instance = getInstance(root);
-		const rows = rowsOf(root);
-		if (!instance || !rows.length) return;
-
-		const { gsap } = getGSAP();
-
-		instance.scrollTween?.scrollTrigger?.disable(false);
-		instance.modalTween?.kill();
-
-		instance.context.add(() => {
-			instance.modalTween = gsap.to(rows, {
-				opacity: 0,
-				y: 48,
-				scale: 0.96,
-				filter: 'blur(10px)',
-				duration: config.duration.outro,
-				ease: config.ease.outro,
-				stagger: 0.08,
-			});
-		});
-	},
-
-	in(root) {
-		if (!root) return;
-
-		const instance = getInstance(root);
-		const rows = rowsOf(root);
-		if (!instance || !rows.length) return;
-
-		const { gsap } = getGSAP();
-
-		instance.modalTween?.kill();
-
-		instance.context.add(() => {
-			instance.modalTween = gsap.to(rows, {
-				...to,
-				duration: config.duration.reveal * 0.85,
-				ease: config.ease.reveal,
-				stagger: 0.1,
-				onComplete: () => {
-					instance.scrollTween?.progress(1);
-					instance.scrollTween?.scrollTrigger?.enable();
-				},
-			});
-		});
-	},
-
 	cleanup(root) {
 		if (!root) return;
 
-		const instance = getInstance(root);
-		if (!instance) return;
-
-		instance.modalTween?.kill();
-		instance.context?.revert();
+		getInstance(root)?.context?.revert();
 		deleteInstance(root);
 	},
 };
