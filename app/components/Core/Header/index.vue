@@ -1,39 +1,39 @@
 <script setup>
-	import { scrollToTop } from '~/assets/animations/utils/scroll-to-anchor';
+	// import { scrollToTop } from '~/assets/animations/utils/scroll-to-anchor';
 
-	const route = useRoute();
-	const router = useRouter();
-	const { isVisible } = useCoreHeaderContext();
-	const { isHeaderPanelOpen, closeAll } = useModal();
+	// const route = useRoute();
+	// const router = useRouter();
+	// const { isVisible } = useCoreHeaderContext();
+	// const { isHeaderPanelOpen, closeAll } = useModal();
 
-	defineProps({
-		links: {
-			default: null,
-			type: Array,
-		},
-	});
+	// defineProps({
+	// 	links: {
+	// 		default: null,
+	// 		type: Array,
+	// 	},
+	// });
 
-	watch(
-		() => route.fullPath,
-		() => closeAll(),
-	);
+	// watch(
+	// 	() => route.fullPath,
+	// 	() => closeAll(),
+	// );
 
-	const onLogoClick = (event) => {
-		closeAll();
+	// const onLogoClick = (event) => {
+	// 	closeAll();
 
-		if (route.path !== '/') return;
+	// 	if (route.path !== '/') return;
 
-		event.preventDefault();
+	// 	event.preventDefault();
 
-		if (route.hash) router.push({ path: '/' });
+	// 	if (route.hash) router.push({ path: '/' });
 
-		scrollToTop();
-	};
+	// 	scrollToTop();
+	// };
 
-	const classObj = computed(() => ({
-		'CoreHeader--hidden': !isVisible.value,
-		'CoreHeader--panel-open': isHeaderPanelOpen.value,
-	}));
+	// const classObj = computed(() => ({
+	// 	'CoreHeader--hidden': !isVisible.value,
+	// 	'CoreHeader--panel-open': isHeaderPanelOpen.value,
+	// }));
 </script>
 
 <template>
@@ -50,7 +50,7 @@
 							aria-hidden="true"
 						/>
 
-						<!-- <CoreHeaderPanel>
+						<CoreHeaderPanel>
 							<template #menu>
 								<CoreHeaderMenu :links="links" />
 							</template>
@@ -58,7 +58,7 @@
 							<template #contact>
 								<CoreHeaderContact />
 							</template>
-						</CoreHeaderPanel> -->
+						</CoreHeaderPanel>
 
 						<div class="CoreHeader__sections">
 							<div class="CoreHeader__section CoreHeader__section--start">
