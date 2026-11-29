@@ -200,7 +200,6 @@
 		&__section {
 			&--header,
 			&--footer {
-				position: sticky;
 				z-index: 20;
 				display: flex;
 				align-items: center;
@@ -208,7 +207,6 @@
 			}
 
 			&--header {
-				top: 0;
 				height: var(--core-header-height);
 			}
 
