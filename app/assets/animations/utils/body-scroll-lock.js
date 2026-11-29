@@ -6,10 +6,7 @@ const lockBodyScroll = () => {
 	if (!import.meta.client) return;
 
 	activeScrollLocks += 1;
-
-	if (activeScrollLocks !== 1) return;
-
-	document.documentElement.style.overflow = 'hidden';
+	document.body.style.overflow = 'hidden';
 };
 
 const unlockBodyScroll = () => {
@@ -17,9 +14,9 @@ const unlockBodyScroll = () => {
 
 	activeScrollLocks = Math.max(0, activeScrollLocks - 1);
 
-	if (activeScrollLocks !== 0) return;
-
-	document.documentElement.style.overflow = '';
+	if (activeScrollLocks === 0) {
+		document.body.style.overflow = '';
+	}
 };
 
 export { isBodyScrollLocked, lockBodyScroll, unlockBodyScroll };

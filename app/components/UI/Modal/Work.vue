@@ -8,8 +8,7 @@
 		isVideoReady.value = true;
 	};
 
-	const onVimeoLoad = async () => {
-		await nextTick();
+	const onVimeoLoad = () => {
 		markVideoReady();
 	};
 
