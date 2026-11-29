@@ -50,7 +50,7 @@
 							aria-hidden="true"
 						/>
 
-						<CoreHeaderPanel>
+						<!-- <CoreHeaderPanel>
 							<template #menu>
 								<CoreHeaderMenu :links="links" />
 							</template>
@@ -58,7 +58,7 @@
 							<template #contact>
 								<CoreHeaderContact />
 							</template>
-						</CoreHeaderPanel>
+						</CoreHeaderPanel> -->
 
 						<div class="CoreHeader__sections">
 							<div class="CoreHeader__section CoreHeader__section--start">
@@ -130,8 +130,8 @@
 			transition:
 				background-color var(--theme-color-ease),
 				outline-color var(--theme-color-ease);
-			backdrop-filter: blur(8px);
-			box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+			/* backdrop-filter: blur(8px);
+			box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); */
 		}
 
 		&__container {

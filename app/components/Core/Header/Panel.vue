@@ -83,7 +83,7 @@
 		--core-header-panel-edge-gap: calc(
 			(var(--core-header-height) - var(--core-header-container-height)) / 2 - var(--core-header-panel-open-offset)
 		);
-		/* svh, not dvh — dvh tracks the mobile URL bar and relayouts this sticky header while scrolling. */
+
 		--core-header-panel-max-height: calc(100svh - var(--core-header-panel-edge-gap) * 2);
 
 		position: absolute;
@@ -160,7 +160,6 @@
 				min-width: min(100%, 320px);
 			}
 		}
-
 	}
 
 	.core-header-panel-enter-active,
@@ -175,5 +174,4 @@
 		opacity: 0;
 		translate: 0 6px;
 	}
-
 </style>
