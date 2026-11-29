@@ -7,15 +7,20 @@
 	});
 
 	const activeItem = ref(null);
+	const { openOverlayAfterPause } = useModal();
 
 	const isModalOpen = computed(() => Boolean(activeItem.value));
 
 	const openItem = (item) => {
+		if (activeItem.value) return;
+
 		if (import.meta.client && document.activeElement instanceof HTMLElement) {
 			document.activeElement.blur();
 		}
 
-		activeItem.value = item;
+		openOverlayAfterPause(() => {
+			activeItem.value = item;
+		});
 	};
 
 	const closeItem = () => {

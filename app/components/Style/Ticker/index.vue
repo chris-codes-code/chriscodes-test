@@ -19,6 +19,8 @@
 		},
 	});
 
+	const { isPagePaused } = useModal();
+
 	const rootRef = ref(null);
 	const trackRef = ref(null);
 	const setCount = ref(2);
@@ -29,7 +31,7 @@
 	let lastRootWidth = 0;
 	let lastSetWidth = 0;
 
-	const isPaused = computed(() => props.paused || !inView.value);
+	const isPaused = computed(() => props.paused || !inView.value || isPagePaused.value);
 
 	const syncCloneFocus = () => {
 		const track = trackRef.value;

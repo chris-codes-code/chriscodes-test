@@ -8,6 +8,19 @@
 
 	const projectsPerRow = 2;
 	const activeEntry = ref(null);
+	const isVideoReady = ref(false);
+	const { openOverlayAfterPause } = useModal();
+
+	const hasVideo = computed(() => Boolean(activeEntry.value?.vimeo || activeEntry.value?.muxPlaybackId));
+
+	const markVideoReady = () => {
+		isVideoReady.value = true;
+	};
+
+	const onVimeoLoad = async () => {
+		await nextTick();
+		markVideoReady();
+	};
 
 	const rows = computed(() => {
 		if (!props.entries?.length) return [];
@@ -50,11 +63,16 @@
 			if (active instanceof HTMLElement) active.blur();
 		}
 
-		activeEntry.value = entry;
+		isVideoReady.value = false;
+
+		openOverlayAfterPause(() => {
+			activeEntry.value = entry;
+		});
 	};
 
 	const closeEntry = () => {
 		activeEntry.value = null;
+		isVideoReady.value = false;
 	};
 </script>
 
@@ -122,14 +140,17 @@
 					<div
 						v-if="activeEntry.vimeo || activeEntry.muxPlaybackId || activeEntry.image"
 						class="ContentWork__detail-media"
+						:class="{ 'ContentWork__detail-media--video': hasVideo }"
 					>
 						<iframe
 							v-if="activeEntry.vimeo"
 							class="ContentWork__detail-video"
+							:class="{ 'ContentWork__detail-video--ready': isVideoReady }"
 							:src="`${activeEntry.vimeo}${activeEntry.vimeo.includes('?') ? '&' : '?'}autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0`"
 							:title="`${activeEntry.title || 'Project'} video`"
 							allow="autoplay; fullscreen; picture-in-picture"
 							allowfullscreen
+							@load="onVimeoLoad"
 						/>
 
 						<MediaMuxPlayer
@@ -138,6 +159,7 @@
 							:playback-id="activeEntry.muxPlaybackId"
 							:poster="activeEntry.image?.src || null"
 							:title="activeEntry.title || ''"
+							@ready="markVideoReady"
 						/>
 
 						<MediaImageLazy
@@ -274,13 +296,17 @@
 		}
 
 		&__detail-media {
+			position: relative;
 			width: 100%;
 			aspect-ratio: 16 / 9;
 			border-radius: 20px;
 			corner-shape: squircle;
-			/* outline: 1px solid rgba(var(--theme-color-secondary-rgb), 0.05); */
 			overflow: hidden;
 			transition: outline-color var(--theme-color-ease);
+
+			&--video {
+				background-color: rgba(var(--theme-color-secondary-rgb), 0.25);
+			}
 		}
 
 		&__detail-image,
@@ -292,6 +318,15 @@
 		&__detail-video {
 			display: block;
 			border: 0;
+
+			&:is(iframe) {
+				opacity: 0;
+				transition: opacity 0.55s var(--transition-ease-out);
+			}
+
+			&--ready:is(iframe) {
+				opacity: 1;
+			}
 		}
 
 		&__detail-keynotes {

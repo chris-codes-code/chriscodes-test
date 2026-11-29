@@ -5,23 +5,13 @@ import { lockBodyScroll, unlockBodyScroll } from '~/assets/animations/utils/body
 
 const { deleteInstance, getInstance, setInstance } = createElementInstanceStore();
 
-// Timing mirrors accordion content open/close
-const openTween = {
-	duration: config.duration.secondary,
-	ease: config.ease.primary,
-};
-
-const closeTween = {
-	duration: config.duration.primary,
-	ease: config.ease.primary,
-};
-
-const trayScale = 0.985;
-const offsetY = 6;
+const SHELL_OPEN_CLASS = 'ModalOverlay__shell--open';
+const SHELL_SPRING_DURATION = 0.65;
 
 const getElements = (modal) => ({
 	overlay: modal.querySelector('.ModalOverlay__overlay'),
-	tray: modal.querySelector('.ModalOverlay__tray'),
+	shell: modal.querySelector('.ModalOverlay__shell'),
+	content: modal.querySelector('.ModalOverlay__reveal'),
 });
 
 const ensureInstance = (modal) => {
@@ -65,32 +55,50 @@ const animateModalOverlay = {
 	beforeEnter: (modal) => {
 		if (!modal) return;
 
-		lockBodyScroll();
-
 		const { gsap } = getGSAP();
 		const instance = ensureInstance(modal);
-		const { overlay, tray } = getElements(modal);
+		const { overlay, shell, content } = getElements(modal);
+
+		shell?.classList.remove(SHELL_OPEN_CLASS);
 
 		instance.context.add(() => {
 			gsap.set(overlay, { opacity: 0 });
-			gsap.set(tray, {
-				opacity: 0,
-				scale: trayScale,
-				transformOrigin: 'center center',
-				y: offsetY,
-			});
+			gsap.set(shell, { clearProps: 'transform,opacity,scale' });
+			gsap.set(content, { opacity: 0 });
 		});
+
+		requestAnimationFrame(lockBodyScroll);
 	},
 
 	onEnter: (modal, done, callbacks = {}) => {
 		runAnimation(modal, done, {
 			after: () => callbacks.afterEnter?.(),
 			animate: ({ elements, timeline }) => {
-				const { overlay, tray } = elements;
+				const { overlay, shell, content } = elements;
 
 				timeline
-					.to(overlay, { opacity: 1, ...openTween })
-					.to(tray, { opacity: 1, scale: 1, y: 0, ...openTween }, '<');
+					.to(
+						overlay,
+						{
+							opacity: 1,
+							duration: 0.55,
+							ease: config.ease.primary,
+						},
+						0,
+					)
+					.call(() => {
+						shell?.classList.add(SHELL_OPEN_CLASS);
+					}, null, 0.12)
+					.to(
+						content,
+						{
+							opacity: 1,
+							duration: 0.7,
+							ease: config.ease.primary,
+						},
+						0.38,
+					)
+					.to({}, { duration: SHELL_SPRING_DURATION }, 0.12);
 			},
 			before: () => callbacks.onEnter?.(),
 		});
@@ -107,11 +115,23 @@ const animateModalOverlay = {
 		runAnimation(modal, done, {
 			after: () => callbacks.afterLeave?.(),
 			animate: ({ elements, timeline }) => {
-				const { overlay, tray } = elements;
+				const { overlay, shell, content } = elements;
+				const leave = {
+					duration: 0.32,
+					ease: config.ease.outro,
+				};
+
+				// Disable CSS spring so leave stays locked to the overlay fade.
+				if (shell) shell.style.transition = 'none';
 
 				timeline
-					.to(overlay, { opacity: 0, ...closeTween })
-					.to(tray, { opacity: 0, scale: trayScale, y: offsetY, ...closeTween }, '<');
+					.to(content, { opacity: 0, ...leave }, 0)
+					.to(shell, { opacity: 0, scale: 0.96, ...leave }, 0)
+					.to(overlay, { opacity: 0, ...leave }, 0)
+					.add(() => {
+						shell?.classList.remove(SHELL_OPEN_CLASS);
+						if (shell) shell.style.transition = '';
+					});
 			},
 			before: () => callbacks.onLeave?.(),
 		});
@@ -120,6 +140,7 @@ const animateModalOverlay = {
 	cleanup: (modal) => {
 		if (!modal) return;
 
+		getElements(modal).shell?.classList.remove(SHELL_OPEN_CLASS);
 		getInstance(modal)?.context?.revert();
 		deleteInstance(modal);
 		unlockBodyScroll();

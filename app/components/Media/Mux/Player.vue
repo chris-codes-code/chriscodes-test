@@ -14,25 +14,40 @@
 		},
 	});
 
+	const emit = defineEmits(['ready', 'error']);
+
 	const hasError = ref(false);
-	const isPlaying = ref(false);
+	const isReady = ref(false);
 	const playerRef = ref(null);
 
 	watch(
 		() => props.playbackId,
 		() => {
 			hasError.value = false;
-			isPlaying.value = false;
+			isReady.value = false;
 		},
 	);
 
+	const markReady = () => {
+		if (isReady.value || hasError.value) return;
+
+		isReady.value = true;
+		emit('ready');
+	};
+
 	const onError = () => {
 		hasError.value = true;
-		isPlaying.value = false;
+		isReady.value = false;
+		emit('error');
 	};
 
 	const onPlaying = () => {
-		isPlaying.value = true;
+		markReady();
+	};
+
+	const onLoadedData = () => {
+		// Prefer playing, but loadeddata covers paused-ready cases.
+		if (playerRef.value?.paused === false) markReady();
 	};
 
 	onMounted(() => {
@@ -41,6 +56,7 @@
 
 		player.addEventListener('error', onError);
 		player.addEventListener('playing', onPlaying);
+		player.addEventListener('loadeddata', onLoadedData);
 	});
 
 	onBeforeUnmount(() => {
@@ -49,13 +65,17 @@
 
 		player.removeEventListener('error', onError);
 		player.removeEventListener('playing', onPlaying);
+		player.removeEventListener('loadeddata', onLoadedData);
 	});
 </script>
 
 <template>
-	<div class="MediaMuxPlayer">
+	<div
+		class="MediaMuxPlayer"
+		:class="{ 'MediaMuxPlayer--ready': isReady }"
+	>
 		<img
-			v-if="poster && (hasError || !isPlaying)"
+			v-if="poster && hasError"
 			class="MediaMuxPlayer__poster"
 			:alt="title || ''"
 			:src="poster"
@@ -70,7 +90,8 @@
 				:metadata-video-title="title"
 				:playback-id="playbackId"
 				:poster="poster || undefined"
-				preload="metadata"
+				preload="auto"
+				autoplay
 				muted
 				loop
 				playsinline
@@ -100,6 +121,12 @@
 
 		&__player {
 			--media-object-fit: cover;
+			opacity: 0;
+			transition: opacity 0.55s var(--transition-ease-out, cubic-bezier(0, 0, 0.2, 1));
+		}
+
+		&--ready &__player {
+			opacity: 1;
 		}
 	}
 </style>

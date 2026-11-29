@@ -3,7 +3,7 @@
 		inheritAttrs: false,
 	});
 
-	defineProps({
+	const props = defineProps({
 		isOpen: {
 			default: false,
 			type: Boolean,
@@ -12,15 +12,36 @@
 
 	const attrs = useAttrs();
 	const emit = defineEmits(['close-modal', 'modal-opening', 'modal-opened', 'modal-closing', 'modal-closed']);
+	const { registerOverlayClose, registerOverlayOpen } = useModal();
 
 	let modalAnimation = null;
 	let modalElement = null;
+	let overlayRegistered = false;
 
 	onMounted(async () => {
 		modalAnimation = (await import('~/assets/animations/modal/overlay/index.js')).animateModalOverlay;
 	});
 
+	watch(
+		() => props.isOpen,
+		(isOpen) => {
+			if (isOpen && !overlayRegistered) {
+				registerOverlayOpen();
+				overlayRegistered = true;
+			}
+		},
+		{ flush: 'sync' },
+	);
+
+	const releaseOverlay = () => {
+		if (!overlayRegistered) return;
+
+		registerOverlayClose();
+		overlayRegistered = false;
+	};
+
 	onUnmounted(() => {
+		releaseOverlay();
 		if (modalAnimation && modalElement) modalAnimation.cleanup(modalElement);
 	});
 
@@ -34,6 +55,7 @@
 	const animateModalOverlay = {
 		afterLeave: (el) => {
 			modalElement = el;
+			releaseOverlay();
 			modalAnimation?.cleanup(el);
 		},
 		beforeEnter: (el) => {
@@ -89,26 +111,30 @@
 					/>
 
 					<div class="ModalOverlay__container">
-						<div class="ModalOverlay__tray">
-							<div class="ModalOverlay__sections">
-								<div class="ModalOverlay__section ModalOverlay__section--header">
-									<PrimitiveButton
-										label="Close Modal"
-										class="ModalOverlay__close-button"
-										@click="emit('close-modal')"
-									>
-										<SVGIcon icon="close" />
-									</PrimitiveButton>
-								</div>
+						<div class="ModalOverlay__shell --theme">
+							<div class="ModalOverlay__reveal">
+								<div class="ModalOverlay__tray">
+									<div class="ModalOverlay__sections">
+										<div class="ModalOverlay__section ModalOverlay__section--header">
+											<PrimitiveButton
+												label="Close Modal"
+												class="ModalOverlay__close-button"
+												@click="emit('close-modal')"
+											>
+												<SVGIcon icon="close" />
+											</PrimitiveButton>
+										</div>
 
-								<div class="ModalOverlay__section ModalOverlay__section--main">
-									<div class="ModalOverlay__main">
-										<slot name="main" />
+										<div class="ModalOverlay__section ModalOverlay__section--main">
+											<div class="ModalOverlay__main">
+												<slot name="main" />
+											</div>
+										</div>
+
+										<div class="ModalOverlay__section ModalOverlay__section--footer">
+											<slot name="footer" />
+										</div>
 									</div>
-								</div>
-
-								<div class="ModalOverlay__section ModalOverlay__section--footer">
-									<slot name="footer" />
 								</div>
 							</div>
 						</div>
@@ -138,6 +164,7 @@
 			z-index: 10;
 			inset: 0;
 			background-color: rgba(var(--theme-color-primary-rgb), 0.5);
+			backdrop-filter: blur(5px);
 			transform: translate3d(0, 0, 0);
 			backface-visibility: hidden;
 			transform-style: preserve-3d;
@@ -154,27 +181,44 @@
 			padding: calc(var(--container-gutter) / 2) 0;
 		}
 
+		&__shell {
+			position: relative;
+			width: 100%;
+			height: 100%;
+			border-radius: 20px;
+			corner-shape: squircle;
+			border: 1px solid rgba(var(--theme-color-secondary-rgb), 0.05);
+			box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+			opacity: 0;
+			scale: 0.96;
+			transform: translate3d(0, 0, 0);
+			backface-visibility: hidden;
+			transform-origin: center center;
+			will-change: transform, opacity;
+			transition:
+				scale 0.65s var(--transition-spring),
+				opacity 0.55s var(--transition-ease-out);
+
+			&--open {
+				opacity: 1;
+				scale: 1;
+			}
+		}
+
+		&__reveal {
+			width: 100%;
+			height: 100%;
+			overflow: hidden;
+			will-change: opacity;
+		}
+
 		&__tray {
 			position: relative;
 			width: 100%;
 			height: 100%;
 			overflow-y: auto;
-			background-color: var(--theme-color-primary);
-			color: var(--theme-color-secondary);
-			border-radius: 20px;
-			corner-shape: squircle;
-			border: 1px solid rgba(var(--theme-color-secondary-rgb), 0.05);
-			box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
 			-webkit-overflow-scrolling: touch;
 			overscroll-behavior: none;
-			transform: translate3d(0, 0, 0);
-			backface-visibility: hidden;
-			transform-style: preserve-3d;
-			will-change: transform;
-			transition:
-				background-color var(--theme-color-ease),
-				color var(--theme-color-ease),
-				border-color var(--theme-color-ease);
 		}
 
 		&__sections {
