@@ -23,7 +23,7 @@
 	});
 
 	const rootRef = ref(null);
-	let workAnimation = null;
+	const workAnimation = null;
 	let rootEl = null;
 
 	onMounted(async () => {
@@ -100,8 +100,8 @@
 			transform: translate3d(0, 0, 0);
 			backface-visibility: hidden;
 			will-change: transform;
-			-webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
-			mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+			/* -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+			mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent); */
 
 			.StyleTicker__track,
 			.StyleTicker__set {
@@ -137,11 +137,13 @@
 			}
 
 			@media (orientation: portrait) {
-				width: calc(4 / var(--columns) * (100vw - var(--container-gutter) * 2));
+				/* width: calc(4 / var(--columns) * (100vw - var(--container-gutter) * 2)); */
+				width: column-width(4);
 			}
 
 			@media (orientation: landscape) {
-				width: calc(2 / var(--columns) * (100vw - var(--container-gutter) * 2));
+				/* width: calc(2 / var(--columns) * (100vw - var(--container-gutter) * 2)); */
+				width: column-width(2);
 			}
 		}
 

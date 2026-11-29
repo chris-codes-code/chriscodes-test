@@ -62,7 +62,7 @@
 		margin-top: calc(var(--core-header-height) * -1);
 		/* background-color: var(--color-accent); */
 
-		&::before {
+		/* &::before {
 			content: '';
 			position: absolute;
 			z-index: 0;
@@ -72,8 +72,8 @@
 				radial-gradient(circle at 30% 40%, var(--color-accent), transparent 42%),
 				radial-gradient(circle at 70% 60%, #b66dff, transparent 42%);
 			filter: blur(60px);
-			/* animation: hero-drift 9s ease-in-out infinite alternate; */
-		}
+			animation: hero-drift 9s ease-in-out infinite alternate;
+		} */
 
 		> * {
 			position: relative;

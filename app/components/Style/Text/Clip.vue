@@ -40,7 +40,8 @@
 
 		&__text {
 			display: block;
-			color: transparent;
+			color: var(--style-text-clip-accent);
+			/* color: transparent;
 			background:
 				radial-gradient(circle at 30% 40%, var(--style-text-clip-accent), transparent 42%),
 				radial-gradient(circle at 70% 60%, var(--style-text-clip-violet), transparent 42%),
@@ -49,10 +50,10 @@
 			background-position: 30% 40%;
 			-webkit-background-clip: text;
 			background-clip: text;
-			/* animation: style-text-clip-shift 9s ease-in-out infinite alternate; */
+			animation: style-text-clip-shift 9s ease-in-out infinite alternate; */
 		}
 
-		@supports (mask-clip: text) {
+		/* @supports (mask-clip: text) {
 			-webkit-mask-image: linear-gradient(#000, #000);
 			mask-image: linear-gradient(#000, #000);
 			-webkit-mask-clip: text;
@@ -70,14 +71,14 @@
 					radial-gradient(circle at 70% 60%, var(--style-text-clip-violet), transparent 42%),
 					linear-gradient(100deg in oklch, var(--style-text-clip-accent), var(--style-text-clip-violet));
 				filter: blur(60px);
-				/* animation: style-text-clip-drift 9s ease-in-out infinite alternate; */
+				animation: style-text-clip-drift 9s ease-in-out infinite alternate;
 			}
 
 			.StyleTextClip__text {
 				background: none;
 				animation: none;
 			}
-		}
+		} */
 	}
 
 	[data-theme='light'] .StyleTextClip {

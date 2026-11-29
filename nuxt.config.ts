@@ -116,6 +116,18 @@ export default defineNuxtConfig({
 		plugins: {
 			'postcss-nested': {},
 			'postcss-custom-media': {},
+			'postcss-functions': {
+				functions: {
+					// Match BlockColumns slot width outside the component:
+					// each slot is column-width + gap-x (padding-left model).
+					// column-width(3) → calc(3 * (var(--column-width) + var(--columns-gap-x)))
+					'column-width': (count: string | number) => {
+						const n = Number(count);
+						if (!Number.isFinite(n) || n <= 0) return '100%';
+						return `calc(${n} * (var(--column-width) + var(--columns-gap-x)))`;
+					},
+				},
+			},
 		},
 	},
 	routeRules: {

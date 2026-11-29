@@ -53,8 +53,8 @@
 		transform-origin: 50% 30%;
 
 		.StyleTitlePrimary {
-			-webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
-			mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+			/* -webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+			mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent); */
 		}
 
 		&__region {
