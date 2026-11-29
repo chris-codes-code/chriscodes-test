@@ -4,7 +4,6 @@
 	const { navigation, notification } = await useSiteContent();
 	const isDev = import.meta.dev;
 	const { theme } = useTheme();
-	const { isPagePaused } = useModal();
 	// const { isHeaderPanelOpen, closeAll } = useModal();
 
 	useHead(() => ({
@@ -15,10 +14,9 @@
 
 	// useCoreHeader();
 
-	const layoutClass = computed(() => ({
-		'Layout--overlay-open': isPagePaused.value,
-		// 'Layout--panel-open': isHeaderPanelOpen.value,
-	}));
+	// const layoutClass = computed(() => ({
+	// 	'Layout--panel-open': isHeaderPanelOpen.value,
+	// }));
 
 	// watch(isHeaderPanelOpen, (isOpen) => {
 	// 	if (!import.meta.client) return;
@@ -35,7 +33,6 @@
 <template>
 	<div
 		class="Layout"
-		:class="layoutClass"
 		:style="{
 			'--core-notification-height': notification?.text ? '40px' : '0px',
 		}"
@@ -120,12 +117,6 @@
 		&__content {
 			position: relative;
 			z-index: 0;
-			transition: opacity 0.35s var(--transition-ease-out, cubic-bezier(0, 0, 0.2, 1));
-		}
-
-		&--overlay-open &__content {
-			opacity: 0.35;
-			pointer-events: none;
 		}
 
 		&__main {

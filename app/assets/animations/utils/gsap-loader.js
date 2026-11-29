@@ -1,5 +1,4 @@
 import gsap from 'gsap';
-import { CustomEase } from 'gsap/CustomEase';
 import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
@@ -10,11 +9,10 @@ const getGSAP = () => {
 	if (gsapContext) return gsapContext;
 
 	if (typeof window !== 'undefined') {
-		gsap.registerPlugin(ScrollTrigger, SplitText, CustomEase, DrawSVGPlugin);
+		gsap.registerPlugin(ScrollTrigger, SplitText, DrawSVGPlugin);
 	}
 
 	gsapContext = {
-		CustomEase,
 		DrawSVGPlugin,
 		gsap,
 		ScrollTrigger,
