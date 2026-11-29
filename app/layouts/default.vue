@@ -65,14 +65,17 @@
 			@click="closeAll"
 		/> -->
 
-		<div
-			id="teleports"
-			class="Layout__overlay"
-		/>
+		<div class="Layout__overlay">
+			<UIModalWork />
 
-		<!-- <CoreCookies /> -->
+			<UIModalMasonry />
 
-		<DeveloperGrid v-if="isDev" />
+			<!-- <CoreCookies /> -->
+
+			<DeveloperGrid v-if="isDev" />
+		</div>
+
+		<div id="teleports" />
 	</div>
 </template>
 

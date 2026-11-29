@@ -6,21 +6,14 @@
 		},
 	});
 
-	const activeItem = ref(null);
-	const isModalOpen = computed(() => Boolean(activeItem.value));
+	const { openMasonry } = useModal();
 
 	const openItem = (item) => {
-		if (activeItem.value) return;
-
 		if (import.meta.client && document.activeElement instanceof HTMLElement) {
 			document.activeElement.blur();
 		}
 
-		activeItem.value = item;
-	};
-
-	const closeItem = () => {
-		activeItem.value = null;
+		openMasonry(item);
 	};
 
 	const rootRef = ref(null);
@@ -101,47 +94,6 @@
 				</UIMasonryItem>
 			</UIMasonry>
 		</BlockContainer>
-
-		<ModalOverlay
-			class="ContentMasonry__modal"
-			:is-open="isModalOpen"
-			@close-modal="closeItem"
-		>
-			<template
-				v-if="activeItem"
-				#main
-			>
-				<div class="ContentMasonry__detail">
-					<header class="ContentMasonry__detail-header">
-						<h2
-							v-if="activeItem.title"
-							class="ContentMasonry__detail-title type-heading type-heading--h2"
-						>
-							{{ activeItem.title }}
-						</h2>
-					</header>
-
-					<div
-						v-if="activeItem.image"
-						class="ContentMasonry__detail-media"
-					>
-						<MediaImageLazy
-							class="ContentMasonry__detail-image"
-							v-bind="activeItem.image"
-						/>
-					</div>
-
-					<div
-						v-if="activeItem.body"
-						class="ContentMasonry__detail-body"
-					>
-						<StyleText>
-							<PrimitiveHTML :html="activeItem.body" />
-						</StyleText>
-					</div>
-				</div>
-			</template>
-		</ModalOverlay>
 	</div>
 </template>
 
@@ -203,42 +155,6 @@
 		&__read-more {
 			width: fit-content;
 			margin-top: var(--space-xs);
-		}
-
-		&__detail {
-			display: flex;
-			flex-direction: column;
-			width: 100%;
-			max-width: var(--content-width-md);
-			margin: 0 auto;
-			padding: 0 var(--container-gutter) var(--space-xl);
-		}
-
-		&__detail-header {
-			margin-bottom: var(--space-lg);
-		}
-
-		&__detail-title {
-			margin: 0;
-		}
-
-		&__detail-media {
-			width: 100%;
-			aspect-ratio: 16 / 9;
-			border-radius: 20px;
-			corner-shape: squircle;
-			outline: 1px solid rgba(var(--theme-color-secondary-rgb), 0.05);
-			overflow: hidden;
-			transition: outline-color var(--theme-color-ease);
-		}
-
-		&__detail-image {
-			width: 100%;
-			height: 100%;
-		}
-
-		&__detail-body {
-			padding-block: var(--space-lg);
 		}
 	}
 </style>

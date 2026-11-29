@@ -6,21 +6,9 @@
 		},
 	});
 
+	const { openWork, isWorkOpen } = useModal();
+
 	const projectsPerRow = 2;
-	const activeEntry = ref(null);
-	const isVideoReady = ref(false);
-
-	const hasVideo = computed(() => Boolean(activeEntry.value?.vimeo));
-	const isModalOpen = computed(() => Boolean(activeEntry.value));
-
-	const markVideoReady = () => {
-		isVideoReady.value = true;
-	};
-
-	const onVimeoLoad = async () => {
-		await nextTick();
-		markVideoReady();
-	};
 
 	const rows = computed(() => {
 		if (!props.entries?.length) return [];
@@ -54,20 +42,12 @@
 	});
 
 	const openEntry = (entry) => {
-		if (activeEntry.value) return;
-
 		if (import.meta.client) {
 			const active = document.activeElement;
 			if (active instanceof HTMLElement) active.blur();
 		}
 
-		isVideoReady.value = false;
-		activeEntry.value = entry;
-	};
-
-	const closeEntry = () => {
-		activeEntry.value = null;
-		isVideoReady.value = false;
+		openWork(entry);
 	};
 </script>
 
@@ -82,7 +62,7 @@
 			:key="`content-work-row-${rowIndex}`"
 			class="ContentWork__entries"
 			:direction="rowIndex % 2 === 0 ? 'left' : 'right'"
-			:paused="isModalOpen"
+			:paused="isWorkOpen"
 			pause-on-hover
 			:speed="20"
 		>
@@ -100,84 +80,6 @@
 				/>
 			</PrimitiveButton>
 		</StyleTicker>
-
-		<ModalOverlay
-			class="ContentWork__modal"
-			:is-open="isModalOpen"
-			@close-modal="closeEntry"
-		>
-			<template
-				v-if="activeEntry"
-				#main
-			>
-				<div class="ContentWork__detail">
-					<header class="ContentWork__detail-header">
-						<h2
-							v-if="activeEntry.title"
-							class="ContentWork__detail-title type-heading type-heading--h2"
-						>
-							{{ activeEntry.title }}
-						</h2>
-
-						<ul
-							v-if="activeEntry.categories?.length"
-							class="ContentWork__detail-categories"
-						>
-							<li
-								v-for="category in activeEntry.categories"
-								:key="category"
-								class="ContentWork__detail-category"
-							>
-								{{ category }}
-							</li>
-						</ul>
-					</header>
-
-					<div
-						v-if="activeEntry.vimeo || activeEntry.image"
-						class="ContentWork__detail-media"
-						:class="{ 'ContentWork__detail-media--video': hasVideo }"
-					>
-						<iframe
-							v-if="activeEntry.vimeo"
-							class="ContentWork__detail-video"
-							:class="{ 'ContentWork__detail-video--ready': isVideoReady }"
-							:src="`${activeEntry.vimeo}${activeEntry.vimeo.includes('?') ? '&' : '?'}autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0`"
-							:title="`${activeEntry.title || 'Project'} video`"
-							allow="autoplay; fullscreen; picture-in-picture"
-							@load="onVimeoLoad"
-						/>
-
-						<MediaImageLazy
-							v-else
-							class="ContentWork__detail-image"
-							v-bind="activeEntry.image"
-						/>
-					</div>
-
-					<div
-						v-if="activeEntry.link"
-						class="ContentWork__detail-keynotes"
-					>
-						<PrimitiveLink
-							v-bind="activeEntry.link"
-							class="ContentWork__detail-link"
-						>
-							<StyleUILink :text="activeEntry.link.text" />
-						</PrimitiveLink>
-					</div>
-
-					<div
-						v-if="activeEntry.description"
-						class="ContentWork__detail-description"
-					>
-						<StyleText>
-							<PrimitiveHTML :html="activeEntry.description" />
-						</StyleText>
-					</div>
-				</div>
-			</template>
-		</ModalOverlay>
 	</div>
 </template>
 
@@ -245,88 +147,6 @@
 			outline: 1px solid rgba(var(--theme-color-secondary-rgb), 0.05);
 			overflow: hidden;
 			transition: outline-color var(--theme-color-ease);
-		}
-
-		&__detail {
-			display: flex;
-			flex-direction: column;
-			width: 100%;
-			max-width: var(--content-width-md);
-			margin: 0 auto;
-			padding: 0 var(--container-gutter) var(--space-xl);
-		}
-
-		&__detail-header {
-			display: flex;
-			flex-direction: column;
-			align-items: flex-start;
-			gap: var(--space-md);
-			margin-bottom: var(--space-lg);
-		}
-
-		&__detail-title {
-			margin: 0;
-		}
-
-		&__detail-categories {
-			display: flex;
-			flex-wrap: wrap;
-			gap: var(--space-xs);
-		}
-
-		&__detail-category {
-			padding: 0.35em 0.75em;
-			border: 1px solid rgba(var(--theme-ink-rgb), 0.15);
-			border-radius: 999px;
-			font-size: 0.75rem;
-		}
-
-		&__detail-media {
-			position: relative;
-			width: 100%;
-			aspect-ratio: 16 / 9;
-			border-radius: 20px;
-			corner-shape: squircle;
-			overflow: hidden;
-			transition: outline-color var(--theme-color-ease);
-
-			&--video {
-				background-color: rgba(var(--theme-color-secondary-rgb), 0.25);
-			}
-		}
-
-		&__detail-image,
-		&__detail-video {
-			width: 100%;
-			height: 100%;
-		}
-
-		&__detail-video {
-			display: block;
-			border: 0;
-
-			&:is(iframe) {
-				opacity: 0;
-				transition: opacity 0.55s var(--transition-ease-out);
-			}
-
-			&--ready:is(iframe) {
-				opacity: 1;
-			}
-		}
-
-		&__detail-keynotes {
-			margin-top: var(--space-sm);
-		}
-
-		&__detail-link {
-			display: inline-flex;
-			width: fit-content;
-			font-size: 1rem;
-		}
-
-		&__detail-description {
-			padding-block: var(--space-lg);
 		}
 	}
 </style>
