@@ -6,12 +6,12 @@
 	// const { isVisible } = useCoreHeaderContext();
 	// const { isHeaderPanelOpen, closeAll } = useModal();
 
-	defineProps({
-		links: {
-			default: null,
-			type: Array,
-		},
-	});
+	// defineProps({
+	// 	links: {
+	// 		default: null,
+	// 		type: Array,
+	// 	},
+	// });
 
 	// watch(
 	// 	() => route.fullPath,
@@ -38,7 +38,8 @@
 
 <template>
 	<header class="CoreHeader">
-		<div class="CoreHeader__main">
+		Header
+		<!-- <div class="CoreHeader__main">
 			<BlockContainer>
 				<div class="CoreHeader__container">
 					<div class="CoreHeader__island">
@@ -47,7 +48,7 @@
 							aria-hidden="true"
 						/>
 
-						<!-- <CoreHeaderPanel>
+						<CoreHeaderPanel>
 							<template #menu>
 								<CoreHeaderMenu :links="links" />
 							</template>
@@ -55,14 +56,14 @@
 							<template #contact>
 								<CoreHeaderContact />
 							</template>
-						</CoreHeaderPanel> -->
+						</CoreHeaderPanel>
 
 						<div class="CoreHeader__sections">
 							<div class="CoreHeader__section CoreHeader__section--start">
 								<div class="CoreHeader__controls">
-									<!-- <ButtonMenu />
+									<ButtonMenu />
 
-									<ButtonTheme /> -->
+									<ButtonTheme />
 								</div>
 
 								<div class="CoreHeader__navigation CoreHeader__navigation--desktop">
@@ -83,21 +84,21 @@
 							</div>
 
 							<div class="CoreHeader__section CoreHeader__section--end">
-								<!-- <ButtonProject /> -->
+								<ButtonProject />
 							</div>
 						</div>
 					</div>
 				</div>
 			</BlockContainer>
-		</div>
+		</div> -->
 	</header>
 </template>
 
 <style>
-	@import '~/assets/layout/css/media-queries.css';
+	/* @import '~/assets/layout/css/media-queries.css'; */
 
 	.CoreHeader {
-		--core-header-container-height: 50px;
+		/* --core-header-container-height: 50px;
 		--core-header-scale: 1;
 		--core-header-opacity: 1;
 		--core-header-ease: var(--transition-ease-out);
@@ -122,12 +123,12 @@
 			border-radius: 20px;
 			outline: 1px solid rgba(var(--theme-color-secondary-rgb), 0.05);
 			overflow: hidden;
-			/* corner-shape: squircle; */
+			corner-shape: squircle;
 			transition:
 				background-color var(--theme-color-ease),
 				outline-color var(--theme-color-ease);
-			/* backdrop-filter: blur(8px);
-			box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); */
+			backdrop-filter: blur(8px);
+			box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
 		}
 
 		&__container {
@@ -141,8 +142,8 @@
 			position: relative;
 			margin: 0 auto;
 			height: var(--core-header-container-height);
-			/* width: fit-content;
-			min-width: min(100%, 360px); */
+			width: fit-content;
+			min-width: min(100%, 360px);
 			transform: translate3d(0, 0, 0);
 			backface-visibility: hidden;
 			scale: var(--core-header-scale);
@@ -178,7 +179,7 @@
 
 		&__controls {
 			display: flex;
-			/* align-items: stretch; */
+			align-items: stretch;
 			gap: var(--space-xs);
 			height: 100%;
 		}
@@ -222,6 +223,6 @@
 			max-height: 15px;
 			position: relative;
 			top: -1px;
-		}
+		} */
 	}
 </style>
