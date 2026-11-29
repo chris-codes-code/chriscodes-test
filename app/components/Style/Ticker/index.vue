@@ -22,8 +22,14 @@
 	const rootRef = ref(null);
 	const trackRef = ref(null);
 	const setCount = ref(2);
+	const inView = ref(false);
 
-	let observer;
+	let resizeObserver;
+	let intersectionObserver;
+	let lastRootWidth = 0;
+	let lastSetWidth = 0;
+
+	const isPaused = computed(() => props.paused || !inView.value);
 
 	const syncCloneFocus = () => {
 		const track = trackRef.value;
@@ -54,40 +60,61 @@
 		}
 	};
 
-	const update = () => {
+	const updateDuration = () => {
+		const track = trackRef.value;
+		if (!track?.scrollWidth) return;
+
+		track.style.animationDuration = `${track.scrollWidth / 2 / props.speed}s`;
+		syncCloneFocus();
+	};
+
+	const update = ({ force = false } = {}) => {
 		const root = rootRef.value;
 		const track = trackRef.value;
 		const first = track?.children[0];
 		if (!root || !track || !first?.offsetWidth) return;
 
-		setCount.value = Math.max((Math.ceil(root.offsetWidth / first.offsetWidth) + 1) * 2, 2);
+		const rootWidth = root.offsetWidth;
+		const setWidth = first.offsetWidth;
 
-		nextTick(() => {
-			track.style.animationDuration = `${track.scrollWidth / 2 / props.speed}s`;
-			syncCloneFocus();
-		});
+		if (!force && rootWidth === lastRootWidth && setWidth === lastSetWidth) return;
+
+		lastRootWidth = rootWidth;
+		lastSetWidth = setWidth;
+		setCount.value = Math.max((Math.ceil(rootWidth / setWidth) + 1) * 2, 2);
+
+		nextTick(updateDuration);
 	};
 
 	onMounted(() => {
-		update();
+		update({ force: true });
 
-		observer = new ResizeObserver(update);
-		observer.observe(rootRef.value);
+		resizeObserver = new ResizeObserver(() => update());
+		resizeObserver.observe(rootRef.value);
 
 		const firstSet = trackRef.value?.children[0];
-		if (firstSet) observer.observe(firstSet);
+		if (firstSet) resizeObserver.observe(firstSet);
+
+		intersectionObserver = new IntersectionObserver(
+			([entry]) => {
+				inView.value = entry.isIntersecting;
+			},
+			{ rootMargin: '50px 0px', threshold: 0 },
+		);
+		intersectionObserver.observe(rootRef.value);
 
 		trackRef.value?.addEventListener('pointerdown', onClonePointerDown, true);
 	});
 
 	onUnmounted(() => {
-		observer?.disconnect();
+		resizeObserver?.disconnect();
+		intersectionObserver?.disconnect();
 		trackRef.value?.removeEventListener('pointerdown', onClonePointerDown, true);
 	});
 
 	watch(
 		() => props.speed,
-		() => nextTick(update),
+		() => nextTick(updateDuration),
 	);
 </script>
 
@@ -97,8 +124,9 @@
 		class="StyleTicker"
 		:class="{
 			'StyleTicker--right': direction === 'right',
-			'StyleTicker--paused': paused,
+			'StyleTicker--paused': isPaused,
 			'StyleTicker--pause-on-hover': pauseOnHover,
+			'StyleTicker--playing': !isPaused,
 		}"
 	>
 		<div
@@ -125,7 +153,14 @@
 		&__track {
 			display: flex;
 			width: max-content;
+			transform: translate3d(0, 0, 0);
+			backface-visibility: hidden;
+			will-change: transform;
 			animation: style-ticker linear infinite;
+		}
+
+		&--playing &__track {
+			will-change: transform;
 		}
 
 		&--right &__track {
