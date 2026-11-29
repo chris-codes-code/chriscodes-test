@@ -195,7 +195,15 @@
 				gap: var(--columns-gap-x);
 			}
 
-			&:has(.ContentWork__entry:hover) {
+			@media (hover: hover) and (pointer: fine) {
+				&:has(.ContentWork__entry:hover) {
+					.ContentWork__entry {
+						opacity: 0.25;
+					}
+				}
+			}
+
+			&:has(.ContentWork__entry:focus-visible) {
 				.ContentWork__entry {
 					opacity: 0.25;
 				}
@@ -205,7 +213,13 @@
 		&__entry {
 			transition: opacity var(--transition-duration-medium);
 
-			&:hover {
+			@media (hover: hover) and (pointer: fine) {
+				&:hover {
+					opacity: 1 !important;
+				}
+			}
+
+			&:focus-visible {
 				opacity: 1 !important;
 			}
 
