@@ -52,3 +52,9 @@
 		/>
 	</div>
 </template>
+
+<style>
+	.ContentTitle {
+		position: relative;
+	}
+</style>

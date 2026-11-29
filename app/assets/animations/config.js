@@ -5,7 +5,7 @@ const config = {
 		tertiary: 1,
 		reveal: 1.05,
 		outro: 0.7,
-		intro: 1.15,
+		intro: 1.55,
 	},
 	ease: {
 		primary: 'power2.out',
@@ -13,7 +13,7 @@ const config = {
 		tertiary: 'power2.inOut',
 		reveal: 'power3.out',
 		outro: 'power2.in',
-		intro: 'power3.out',
+		intro: 'power2.out',
 	},
 	scroll: {
 		start: 'top 82%',
@@ -21,8 +21,9 @@ const config = {
 		toggleActions: 'play none none reverse',
 	},
 	intro: {
-		titleDelay: 0,
-		secondaryDelay: 0.2,
+		titleDelay: 0.15,
+		secondaryDelay: 0.4,
+		washDelay: 0,
 	},
 };
 

@@ -56,6 +56,32 @@
 		--core-header-height: 110px;
 		--core-total-header-height: calc(var(--core-header-height) + var(--core-notification-height));
 
+		/* Full-page side fades — above content, under header/modals. */
+		&::before,
+		&::after {
+			content: '';
+			position: fixed;
+			top: 0;
+			bottom: 0;
+			z-index: 5;
+			width: 5%;
+			pointer-events: none;
+			background-color: var(--theme-color-primary);
+			transition: background-color var(--theme-color-ease);
+		}
+
+		&::before {
+			left: 0;
+			-webkit-mask-image: linear-gradient(to right, #000, transparent);
+			mask-image: linear-gradient(to right, #000, transparent);
+		}
+
+		&::after {
+			right: 0;
+			-webkit-mask-image: linear-gradient(to left, #000, transparent);
+			mask-image: linear-gradient(to left, #000, transparent);
+		}
+
 		&__header {
 			position: sticky;
 			top: 0;
@@ -82,3 +108,4 @@
 		}
 	}
 </style>
+

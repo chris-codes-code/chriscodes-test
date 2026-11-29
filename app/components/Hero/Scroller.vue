@@ -24,6 +24,8 @@
 		ref="rootRef"
 		class="HeroScroller"
 	>
+		<StylePageWash />
+
 		<div class="HeroScroller__container HeroScroller__container--primary">
 			<StyleTitlePrimary
 				title="create"
@@ -49,16 +51,20 @@
 
 <style>
 	.HeroScroller {
+		position: relative;
 		margin-top: calc(var(--core-header-height) * -1);
 		transform-origin: 50% 30%;
 
-		.StyleTitlePrimary {
-			-webkit-mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
-			mask-image: linear-gradient(to right, transparent, #000 9%, #000 91%, transparent);
+		.StylePageWash {
+			z-index: 0;
+			opacity: 0;
+			-webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
+			mask-image: linear-gradient(to bottom, #000 55%, transparent 100%);
 		}
 
 		&__region {
 			position: relative;
+			z-index: 1;
 
 			&--secondary {
 				/* svh stays stable when the mobile URL bar shows/hides */
@@ -67,6 +73,8 @@
 		}
 
 		&__container {
+			position: relative;
+			z-index: 1;
 			display: flex;
 			flex-direction: column;
 			justify-content: center;
@@ -84,8 +92,10 @@
 				height: 100%;
 				padding-bottom: var(--core-header-height);
 
+				/* Muted but AA-safe on both theme backgrounds (~4.5:1+). */
 				.StyleTitlePrimary {
-					opacity: 0.25;
+					color: color-mix(in srgb, var(--theme-color-secondary) 25%, var(--theme-color-primary));
+					transition: color var(--theme-color-ease);
 				}
 			}
 		}
