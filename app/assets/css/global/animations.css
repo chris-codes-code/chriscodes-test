@@ -22,7 +22,7 @@
 .ContentImage__column,
 .ContentText__title,
 .ContentText__text {
-	opacity: 0;
+	opacity: 1;
 	backface-visibility: hidden;
 	transform: translate3d(0, 0, 0);
 }
