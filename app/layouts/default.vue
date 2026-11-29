@@ -83,10 +83,10 @@
 		--core-total-header-height: calc(var(--core-header-height) + var(--core-notification-height));
 
 		&__header {
-			position: sticky;
+			/* position: sticky;
 			top: 0;
 			z-index: 10;
-			pointer-events: none;
+			pointer-events: none; */
 
 			/* .Layout--panel-open & {
 				z-index: 28;
