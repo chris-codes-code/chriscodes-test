@@ -1,4 +1,6 @@
 <script setup>
+	import { animateModalOverlay as overlayAnimation } from '~/assets/animations/modal/overlay/index.js';
+
 	defineOptions({
 		inheritAttrs: false,
 	});
@@ -9,7 +11,7 @@
 			type: Boolean,
 		},
 		teleportTo: {
-			default: '#layout-overlay',
+			default: '#teleports',
 			type: [String, Boolean],
 		},
 	});
@@ -17,18 +19,13 @@
 	const attrs = useAttrs();
 	const emit = defineEmits(['close-modal', 'modal-opening', 'modal-opened', 'modal-closing', 'modal-closed']);
 
-	let modalAnimation = null;
 	let modalElement = null;
 
-	onMounted(async () => {
-		modalAnimation = (await import('~/assets/animations/modal/overlay/index.js')).animateModalOverlay;
-	});
-
 	onUnmounted(() => {
-		if (modalAnimation && modalElement) modalAnimation.cleanup(modalElement);
+		if (modalElement) overlayAnimation.cleanup(modalElement);
 	});
 
-	const modalAnimationCallbacks = {
+	const callbacks = {
 		afterEnter: () => emit('modal-opened'),
 		afterLeave: () => emit('modal-closed'),
 		onEnter: () => emit('modal-opening'),
@@ -38,67 +35,53 @@
 	const animateModalOverlay = {
 		afterLeave: (el) => {
 			modalElement = el;
-			modalAnimation?.cleanup(el);
+			overlayAnimation.cleanup(el);
 		},
 		beforeEnter: (el) => {
 			modalElement = el;
-			modalAnimation?.beforeEnter(el);
+			overlayAnimation.beforeEnter(el);
 		},
 		onEnter: (el, done) => {
 			modalElement = el;
-
-			if (!modalAnimation) {
-				modalAnimationCallbacks.onEnter();
-				modalAnimationCallbacks.afterEnter();
-				return done();
-			}
-
-			modalAnimation.onEnter(el, done, modalAnimationCallbacks);
+			overlayAnimation.onEnter(el, done, callbacks);
 		},
 		onLeave: (el, done) => {
 			modalElement = el;
-
-			if (!modalAnimation) {
-				modalAnimationCallbacks.onLeave();
-				modalAnimationCallbacks.afterLeave();
-				return done();
-			}
-
-			modalAnimation.onLeave(el, done, modalAnimationCallbacks);
+			overlayAnimation.onLeave(el, done, callbacks);
 		},
 	};
 </script>
 
 <template>
-	<Teleport
-		:disabled="teleportTo === false"
-		:to="teleportTo || '#layout-overlay'"
-	>
-		<Transition
-			:css="false"
-			@after-leave="animateModalOverlay.afterLeave"
-			@before-enter="animateModalOverlay.beforeEnter"
-			@enter="animateModalOverlay.onEnter"
-			@leave="animateModalOverlay.onLeave"
+	<ClientOnly>
+		<Teleport
+			:disabled="teleportTo === false"
+			:to="teleportTo || '#teleports'"
 		>
-			<div
-				v-if="isOpen"
-				class="ModalOverlay"
-				:class="attrs.class"
-				role="dialog"
-				aria-modal="true"
+			<Transition
+				:css="false"
+				@after-leave="animateModalOverlay.afterLeave"
+				@before-enter="animateModalOverlay.beforeEnter"
+				@enter="animateModalOverlay.onEnter"
+				@leave="animateModalOverlay.onLeave"
 			>
-				<PrimitiveButton
-					label="Close Modal"
-					class="ModalOverlay__overlay"
-					@click="emit('close-modal')"
-				/>
+				<div
+					v-if="isOpen"
+					class="ModalOverlay"
+					:class="attrs.class"
+					role="dialog"
+					aria-modal="true"
+				>
+					<PrimitiveButton
+						label="Close Modal"
+						class="ModalOverlay__overlay"
+						@click="emit('close-modal')"
+					/>
 
-				<div class="ModalOverlay__container">
-					<div class="ModalOverlay__tray --theme">
-						<div class="ModalOverlay__sections">
-							<div class="ModalOverlay__section ModalOverlay__section--header">
-								<div class="ModalOverlay__header">
+					<div class="ModalOverlay__container">
+						<div class="ModalOverlay__tray --theme">
+							<div class="ModalOverlay__sections">
+								<div class="ModalOverlay__section ModalOverlay__section--header">
 									<PrimitiveButton
 										label="Close Modal"
 										class="ModalOverlay__close-button"
@@ -107,23 +90,23 @@
 										<SVGIcon icon="close" />
 									</PrimitiveButton>
 								</div>
-							</div>
 
-							<div class="ModalOverlay__section ModalOverlay__section--main">
-								<div class="ModalOverlay__main">
-									<slot name="main" />
+								<div class="ModalOverlay__section ModalOverlay__section--main">
+									<div class="ModalOverlay__main">
+										<slot name="main" />
+									</div>
 								</div>
-							</div>
 
-							<div class="ModalOverlay__section ModalOverlay__section--footer">
-								<slot name="footer" />
+								<div class="ModalOverlay__section ModalOverlay__section--footer">
+									<slot name="footer" />
+								</div>
 							</div>
 						</div>
 					</div>
 				</div>
-			</div>
-		</Transition>
-	</Teleport>
+			</Transition>
+		</Teleport>
+	</ClientOnly>
 </template>
 
 <style>
@@ -145,11 +128,12 @@
 			z-index: 10;
 			inset: 0;
 			background-color: rgba(var(--theme-color-primary-rgb), 0.5);
-			backdrop-filter: blur(3px);
+			backdrop-filter: blur(5px);
 			transform: translate3d(0, 0, 0);
 			backface-visibility: hidden;
 			transform-style: preserve-3d;
 			will-change: opacity;
+			transition: background-color var(--theme-color-ease);
 		}
 
 		&__container {
@@ -166,6 +150,10 @@
 			width: 100%;
 			height: 100%;
 			overflow-y: auto;
+			border-radius: 20px;
+			corner-shape: squircle;
+			border: 1px solid rgba(var(--theme-color-secondary-rgb), 0.05);
+			box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
 			-webkit-overflow-scrolling: touch;
 			overscroll-behavior: none;
 			transform: translate3d(0, 0, 0);
@@ -212,23 +200,21 @@
 			}
 		}
 
-		&__header {
-			height: 100%;
-			width: 100%;
-		}
-
-		&__close-button {
-			display: block;
-			height: 100%;
-			padding: 0 var(--container-gutter);
-			margin-left: auto;
-		}
-
 		&__main {
 			display: flex;
 			flex-direction: column;
 			flex-grow: 1;
 			width: 100%;
+		}
+
+		&__close-button {
+			display: flex;
+			align-items: center;
+			justify-content: flex-end;
+			gap: var(--space-sm);
+			width: 100%;
+			height: 100%;
+			padding: var(--container-gutter);
 		}
 	}
 </style>

@@ -66,13 +66,13 @@
 		/> -->
 
 		<div
-			id="layout-overlay"
+			id="teleports"
 			class="Layout__overlay"
-		>
-			<DeveloperGrid v-if="isDev" />
-		</div>
+		/>
 
 		<!-- <CoreCookies /> -->
+
+		<DeveloperGrid v-if="isDev" />
 	</div>
 </template>
 

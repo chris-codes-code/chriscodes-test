@@ -16,51 +16,46 @@
 </script>
 
 <template>
-	<Teleport
-		defer
-		to="#layout-overlay"
-	>
-		<Transition name="fade-in-up">
-			<div
-				v-if="showCookies"
-				class="CoreCookies"
-			>
-				<BlockContainer>
-					<div class="CoreCookies__panel --theme">
-						<div class="CoreCookies__content">
-							<p class="CoreCookies__title type-heading type-heading--h3">Cookies Policy</p>
+	<Transition name="fade-in-up">
+		<div
+			v-if="showCookies"
+			class="CoreCookies"
+		>
+			<BlockContainer>
+				<div class="CoreCookies__panel --theme">
+					<div class="CoreCookies__content">
+						<p class="CoreCookies__title type-heading type-heading--h3">Cookies Policy</p>
 
-							<StyleText>
-								<p class="CoreCookies__text">
-									We use cookies to run this site. Optional analytics show us how the site is used so we can improve
-									it. See our
-									<PrimitiveLink url="/privacy-policy">Privacy Policy</PrimitiveLink>.
-								</p>
-							</StyleText>
+						<StyleText>
+							<p class="CoreCookies__text">
+								We use cookies to run this site. Optional analytics show us how the site is used so we can improve
+								it. See our
+								<PrimitiveLink url="/privacy-policy">Privacy Policy</PrimitiveLink>.
+							</p>
+						</StyleText>
 
-							<div class="CoreCookies__buttons">
-								<PrimitiveButton
-									class="CoreCookies__button"
-									label="Decline cookies"
-									@click="decline"
-								>
-									<StyleUIButton>Decline</StyleUIButton>
-								</PrimitiveButton>
+						<div class="CoreCookies__buttons">
+							<PrimitiveButton
+								class="CoreCookies__button"
+								label="Decline cookies"
+								@click="decline"
+							>
+								<StyleUIButton>Decline</StyleUIButton>
+							</PrimitiveButton>
 
-								<PrimitiveButton
-									class="CoreCookies__button"
-									label="Accept cookies"
-									@click="onAccept"
-								>
-									<StyleUIButton>Accept</StyleUIButton>
-								</PrimitiveButton>
-							</div>
+							<PrimitiveButton
+								class="CoreCookies__button"
+								label="Accept cookies"
+								@click="onAccept"
+							>
+								<StyleUIButton>Accept</StyleUIButton>
+							</PrimitiveButton>
 						</div>
 					</div>
-				</BlockContainer>
-			</div>
-		</Transition>
-	</Teleport>
+				</div>
+			</BlockContainer>
+		</div>
+	</Transition>
 </template>
 
 <style>

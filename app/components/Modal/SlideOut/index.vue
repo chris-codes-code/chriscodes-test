@@ -13,6 +13,10 @@
 			default: false,
 			type: Boolean,
 		},
+		teleportTo: {
+			default: '#teleports',
+			type: [String, Boolean],
+		},
 	});
 
 	const attrs = useAttrs();
@@ -71,7 +75,10 @@
 </script>
 
 <template>
-	<Teleport to="#layout-overlay">
+	<Teleport
+		:disabled="teleportTo === false"
+		:to="teleportTo || '#teleports'"
+	>
 		<Transition
 			:css="false"
 			@after-leave="animateModalSlideOut.afterLeave"

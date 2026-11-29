@@ -7,7 +7,6 @@
 	});
 
 	const activeItem = ref(null);
-
 	const isModalOpen = computed(() => Boolean(activeItem.value));
 
 	const openItem = (item) => {

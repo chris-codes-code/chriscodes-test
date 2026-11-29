@@ -11,6 +11,7 @@
 	const isVideoReady = ref(false);
 
 	const hasVideo = computed(() => Boolean(activeEntry.value?.vimeo));
+	const isModalOpen = computed(() => Boolean(activeEntry.value));
 
 	const markVideoReady = () => {
 		isVideoReady.value = true;
@@ -32,8 +33,6 @@
 
 		return chunks;
 	});
-
-	const isModalOpen = computed(() => Boolean(activeEntry.value));
 
 	const rootRef = ref(null);
 	let workAnimation = null;
@@ -146,7 +145,6 @@
 							:src="`${activeEntry.vimeo}${activeEntry.vimeo.includes('?') ? '&' : '?'}autoplay=1&muted=1&loop=1&autopause=0&title=0&byline=0&portrait=0`"
 							:title="`${activeEntry.title || 'Project'} video`"
 							allow="autoplay; fullscreen; picture-in-picture"
-							allowfullscreen
 							@load="onVimeoLoad"
 						/>
 
@@ -324,8 +322,6 @@
 		&__detail-link {
 			display: inline-flex;
 			width: fit-content;
-			/* text-decoration: underline; */
-			/* text-underline-offset: 0.2em; */
 			font-size: 1rem;
 		}
 
