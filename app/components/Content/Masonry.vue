@@ -23,8 +23,8 @@
 	onMounted(async () => {
 		if (!rootRef.value) return;
 
-		animation = (await import('~/assets/animations/scroll/masonry.js')).animateContentMasonry;
-		animation.init(rootRef.value);
+		// animation = (await import('~/assets/animations/scroll/masonry.js')).animateContentMasonry;
+		// animation.init(rootRef.value);
 	});
 
 	onBeforeUnmount(() => {

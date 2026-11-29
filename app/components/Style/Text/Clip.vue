@@ -49,7 +49,7 @@
 			background-position: 30% 40%;
 			-webkit-background-clip: text;
 			background-clip: text;
-			animation: style-text-clip-shift 9s ease-in-out infinite alternate;
+			/* animation: style-text-clip-shift 9s ease-in-out infinite alternate; */
 		}
 
 		@supports (mask-clip: text) {
@@ -70,7 +70,7 @@
 					radial-gradient(circle at 70% 60%, var(--style-text-clip-violet), transparent 42%),
 					linear-gradient(100deg in oklch, var(--style-text-clip-accent), var(--style-text-clip-violet));
 				filter: blur(60px);
-				animation: style-text-clip-drift 9s ease-in-out infinite alternate;
+				/* animation: style-text-clip-drift 9s ease-in-out infinite alternate; */
 			}
 
 			.StyleTextClip__text {

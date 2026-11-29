@@ -6,8 +6,8 @@
 	onMounted(async () => {
 		if (!rootRef.value) return;
 
-		animation = (await import('~/assets/animations/intro/landing.js')).animateLandingIntro;
-		animation.init(rootRef.value);
+		// animation = (await import('~/assets/animations/intro/landing.js')).animateLandingIntro;
+		// animation.init(rootRef.value);
 	});
 
 	onBeforeUnmount(() => {

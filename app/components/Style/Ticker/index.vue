@@ -156,7 +156,7 @@
 			transform: translate3d(0, 0, 0);
 			backface-visibility: hidden;
 			will-change: transform;
-			animation: style-ticker linear infinite;
+			/* animation: style-ticker linear infinite; */
 		}
 
 		&--playing &__track {
