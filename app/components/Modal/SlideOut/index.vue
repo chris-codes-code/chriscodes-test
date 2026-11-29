@@ -93,7 +93,10 @@
 			/>
 
 			<div class="ModalSlideOut__container">
-				<div class="ModalSlideOut__tray">
+				<div
+					class="ModalSlideOut__tray"
+					data-lenis-prevent
+				>
 					<div class="ModalSlideOut__sections">
 						<div class="ModalSlideOut__section ModalSlideOut__section--header">
 							<PrimitiveButton

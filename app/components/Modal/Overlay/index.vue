@@ -78,7 +78,10 @@
 				/>
 
 				<div class="ModalOverlay__container">
-					<div class="ModalOverlay__tray --theme">
+					<div
+						class="ModalOverlay__tray --theme"
+						data-lenis-prevent
+					>
 						<div class="ModalOverlay__sections">
 							<div class="ModalOverlay__section ModalOverlay__section--header">
 								<PrimitiveButton
