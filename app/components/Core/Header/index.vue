@@ -6,12 +6,12 @@
 	// const { isVisible } = useCoreHeaderContext();
 	// const { isHeaderPanelOpen, closeAll } = useModal();
 
-	// defineProps({
-	// 	links: {
-	// 		default: null,
-	// 		type: Array,
-	// 	},
-	// });
+	defineProps({
+		links: {
+			default: null,
+			type: Array,
+		},
+	});
 
 	// watch(
 	// 	() => route.fullPath,
@@ -37,10 +37,7 @@
 </script>
 
 <template>
-	<header
-		class="CoreHeader"
-		:class="classObj"
-	>
+	<header class="CoreHeader">
 		<div class="CoreHeader__main">
 			<BlockContainer>
 				<div class="CoreHeader__container">
@@ -63,9 +60,9 @@
 						<div class="CoreHeader__sections">
 							<div class="CoreHeader__section CoreHeader__section--start">
 								<div class="CoreHeader__controls">
-									<ButtonMenu />
+									<!-- <ButtonMenu />
 
-									<ButtonTheme />
+									<ButtonTheme /> -->
 								</div>
 
 								<div class="CoreHeader__navigation CoreHeader__navigation--desktop">
@@ -77,7 +74,6 @@
 								<PrimitiveLink
 									label="Home"
 									:url="'/'"
-									@click="onLogoClick"
 								>
 									<SVGIcon
 										class="CoreHeader__logo"
@@ -87,7 +83,7 @@
 							</div>
 
 							<div class="CoreHeader__section CoreHeader__section--end">
-								<ButtonProject />
+								<!-- <ButtonProject /> -->
 							</div>
 						</div>
 					</div>
@@ -145,8 +141,8 @@
 			position: relative;
 			margin: 0 auto;
 			height: var(--core-header-container-height);
-			width: fit-content;
-			min-width: min(100%, 360px);
+			/* width: fit-content;
+			min-width: min(100%, 360px); */
 			transform: translate3d(0, 0, 0);
 			backface-visibility: hidden;
 			scale: var(--core-header-scale);
@@ -168,6 +164,7 @@
 			gap: var(--space-sm);
 			padding: 4px;
 			height: var(--core-header-container-height);
+			width: 100%;
 			max-width: 400px;
 			color: var(--theme-color-secondary);
 			transform: translate3d(0, 0, 0);
@@ -181,7 +178,7 @@
 
 		&__controls {
 			display: flex;
-			align-items: stretch;
+			/* align-items: stretch; */
 			gap: var(--space-xs);
 			height: 100%;
 		}
