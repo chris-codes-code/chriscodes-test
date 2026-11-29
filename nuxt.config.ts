@@ -6,6 +6,7 @@ declare const process: { env: Record<string, string | undefined> };
 
 const isStaging = process.env.STAGING_MODE === 'true';
 const ssrEnabled = process.env.SSR_ENABLED === 'true';
+const isProd = process.env.NODE_ENV === 'production';
 
 export default defineNuxtConfig({
 	app: {
@@ -119,15 +120,21 @@ export default defineNuxtConfig({
 		},
 	},
 	routeRules: {
-		'/**': {
-			headers: {
-				'Content-Security-Policy':
-					"default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; frame-src 'self' https://player.vimeo.com https://www.googletagmanager.com; img-src 'self' data: blob: https:; font-src 'self' data: https:; media-src 'self' blob: https:; connect-src 'self' blob: data: https:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; worker-src 'self' blob:; upgrade-insecure-requests",
-				'Referrer-Policy': 'strict-origin-when-cross-origin',
-				'X-Content-Type-Options': 'nosniff',
-				'X-Frame-Options': 'SAMEORIGIN',
-			},
-		},
+		// Dev Vite serves CSS as text/javascript; Safari + nosniff blocks those
+		// stylesheets. CSP upgrade-insecure-requests also breaks plain HTTP localhost/LAN.
+		...(isProd
+			? {
+					'/**': {
+						headers: {
+							'Content-Security-Policy':
+								"default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; frame-src 'self' https://player.vimeo.com https://www.googletagmanager.com; img-src 'self' data: blob: https:; font-src 'self' data: https:; media-src 'self' blob: https:; connect-src 'self' blob: data: https:; script-src 'self' 'unsafe-inline' 'unsafe-eval' https:; style-src 'self' 'unsafe-inline' https:; worker-src 'self' blob:; upgrade-insecure-requests",
+							'Referrer-Policy': 'strict-origin-when-cross-origin',
+							'X-Content-Type-Options': 'nosniff',
+							'X-Frame-Options': 'SAMEORIGIN',
+						},
+					},
+				}
+			: {}),
 		'/_ipx/**': {
 			headers: {
 				'cache-control': 'public, max-age=2592000, immutable',

@@ -1,12 +1,11 @@
 :root {
 	--font-size-base: inherit;
 
-	--font-family-primary: 'Helvetica', Arial, Helvetica, sans-serif;
-	--font-family-primary-bold: 'roboto-bold', Arial, Helvetica, sans-serif;
+	--font-family-primary: 'roboto', Arial, Helvetica, sans-serif;
 	--font-family-secondary: 'nunito-regular', Arial, Helvetica, sans-serif;
 
 	--font-body: normal normal 400 1.25rem / 1.5 var(--font-family-secondary);
-	--font-heading: normal normal 400 1rem / 1.25 var(--font-family-primary-bold);
+	--font-heading: normal normal 700 1rem / 1.25 var(--font-family-primary);
 	--font-ui: normal normal 400 1rem / 1.25 var(--font-family-primary);
 
 	/* @media (--screen-desktop) {

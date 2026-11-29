@@ -93,7 +93,8 @@
 
 		&__title {
 			margin-bottom: var(--space-sm);
-			/* font-family: var(--font-family-primary-bold);
+			/* font-family: var(--font-family-primary);
+			font-weight: 700;
 			font-size: 1rem;
 			line-height: 1.25; */
 		}

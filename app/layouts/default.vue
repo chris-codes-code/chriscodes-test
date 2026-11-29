@@ -45,7 +45,7 @@
 		/>
 
 		<div class="Layout__header">
-			<CoreHeader :links="navigation.links" />
+			<!-- <CoreHeader :links="navigation.links" /> -->
 		</div>
 
 		<div class="Layout__content">
@@ -99,7 +99,6 @@
 			inset: 0;
 			background-color: rgba(var(--theme-color-primary-rgb), 0.5);
 			backdrop-filter: blur(5px);
-			-webkit-backdrop-filter: blur(5px);
 			transform: translate3d(0, 0, 0);
 			opacity: 0;
 			visibility: hidden;
@@ -114,7 +113,6 @@
 				visibility: visible;
 				pointer-events: auto;
 			}
-
 		}
 
 		&__content {

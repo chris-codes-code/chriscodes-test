@@ -187,6 +187,8 @@
 			transform: translate3d(0, 0, 0);
 			backface-visibility: hidden;
 			will-change: transform;
+			-webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
+			mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
 
 			.StyleTicker__track,
 			.StyleTicker__set {

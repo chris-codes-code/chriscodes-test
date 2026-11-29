@@ -6,7 +6,9 @@
 			label: 'H1',
 			previewClass: 'type-heading type-heading--h1',
 			selectors: ['h1', '.type-heading.type-heading--h1'],
-			font: 'Primary Bold',
+			font: 'Primary',
+			fontFamily: 'roboto',
+			fontWeight: '700',
 			size: typeSize('2.5rem', '3.5rem'),
 			lineHeight: typeSize('1.5', '1.25'),
 			letterSpacing: '—',
@@ -15,7 +17,9 @@
 			label: 'H2',
 			previewClass: 'type-heading type-heading--h2',
 			selectors: ['h2', '.type-heading.type-heading--h2'],
-			font: 'Primary Bold',
+			font: 'Primary',
+			fontFamily: 'roboto',
+			fontWeight: '700',
 			size: typeSize('2rem', '2.5rem'),
 			lineHeight: typeSize('1.5', '1.25'),
 			letterSpacing: '—',
@@ -24,7 +28,9 @@
 			label: 'H3',
 			previewClass: 'type-heading type-heading--h3',
 			selectors: ['h3–h6', '.type-heading.type-heading--h3'],
-			font: 'Primary Bold',
+			font: 'Primary',
+			fontFamily: 'roboto',
+			fontWeight: '700',
 			size: typeSize('1.5rem', '1.75rem'),
 			lineHeight: '1.25',
 			letterSpacing: '—',
@@ -34,6 +40,8 @@
 			previewClass: 'type-body',
 			selectors: ['p', '.type-body'],
 			font: 'Secondary',
+			fontFamily: 'nunito-regular',
+			fontWeight: '400',
 			size: '1.25rem',
 			lineHeight: '1.5',
 			letterSpacing: '—',
@@ -43,6 +51,8 @@
 			previewClass: 'type-body type-body--sm',
 			selectors: ['.type-body.type-body--sm'],
 			font: 'Secondary',
+			fontFamily: 'nunito-regular',
+			fontWeight: '400',
 			size: '0.75rem',
 			lineHeight: '1.5',
 			letterSpacing: '—',
@@ -52,6 +62,8 @@
 			previewClass: 'type-body type-body--lg',
 			selectors: ['.type-body.type-body--lg'],
 			font: 'Secondary',
+			fontFamily: 'nunito-regular',
+			fontWeight: '400',
 			size: 'max(18px, 1.5vw)',
 			lineHeight: '1.5',
 			letterSpacing: '—',
@@ -61,6 +73,8 @@
 			previewClass: 'type-ui',
 			selectors: ['.type-ui'],
 			font: 'Primary',
+			fontFamily: 'roboto',
+			fontWeight: '400',
 			size: '1rem',
 			lineHeight: '1.25',
 			letterSpacing: '0.05em',
@@ -70,6 +84,8 @@
 			previewClass: 'type-ui type-ui--sm',
 			selectors: ['.type-ui.type-ui--sm'],
 			font: 'Primary',
+			fontFamily: 'roboto',
+			fontWeight: '400',
 			size: '0.75rem',
 			lineHeight: '1.25',
 			letterSpacing: '0.05em',
@@ -84,9 +100,9 @@
 			<code>--font-size-base</code>
 			inherits from the browser (optionally
 			<code>16px</code>
-			on desktop). Families:
-			<code>--font-family-primary</code>,
-			<code>--font-family-primary-bold</code>,
+			on desktop). 			Families:
+			<code>--font-family-primary</code>
+			(roboto 400/700),
 			<code>--font-family-secondary</code>.
 			Shorthands:
 			<code>--font-heading</code>,
@@ -102,6 +118,10 @@
 					<th>Selectors</th>
 
 					<th>Font</th>
+
+					<th>Font family</th>
+
+					<th>Weight</th>
 
 					<th>Size</th>
 
@@ -132,6 +152,10 @@
 					</td>
 
 					<td>{{ row.font }}</td>
+
+					<td><code>{{ row.fontFamily }}</code></td>
+
+					<td>{{ row.fontWeight }}</td>
 
 					<td>
 						<template v-if="typeof row.size === 'string'">{{ row.size }}</template>

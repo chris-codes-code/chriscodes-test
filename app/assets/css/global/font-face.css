@@ -1,6 +1,6 @@
 @font-face {
-	font-family: 'roboto-regular';
-	font-weight: normal;
+	font-family: 'roboto';
+	font-weight: 400;
 	font-style: normal;
 	font-display: swap;
 	src:
@@ -9,8 +9,8 @@
 }
 
 @font-face {
-	font-family: 'roboto-bold';
-	font-weight: normal;
+	font-family: 'roboto';
+	font-weight: 700;
 	font-style: normal;
 	font-display: swap;
 	src:

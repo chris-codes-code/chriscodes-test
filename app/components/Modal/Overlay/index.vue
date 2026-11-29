@@ -139,7 +139,6 @@
 			inset: 0;
 			background-color: rgba(var(--theme-color-primary-rgb), 0.5);
 			backdrop-filter: blur(5px);
-			-webkit-backdrop-filter: blur(5px);
 			transform: translate3d(0, 0, 0);
 			backface-visibility: hidden;
 			transform-style: preserve-3d;
