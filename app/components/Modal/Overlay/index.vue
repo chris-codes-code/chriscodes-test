@@ -116,7 +116,7 @@
 			position: absolute;
 			z-index: 10;
 			inset: 0;
-			background-color: rgba(var(--theme-color-primary-rgb), 0.5);
+			/* background-color: rgba(var(--theme-color-primary-rgb), 0.5); */
 			/* backdrop-filter: blur(5px); */
 			/* transform: translate3d(0, 0, 0); */
 			/* backface-visibility: hidden; */
