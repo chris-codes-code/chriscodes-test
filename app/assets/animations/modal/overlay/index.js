@@ -1,7 +1,7 @@
 import { config } from '~/assets/animations/config';
 import { createElementInstanceStore } from '~/assets/animations/utils/create-element-instance-store.js';
 import { getGSAP } from '~/assets/animations/utils/gsap-loader';
-// import { lockBodyScroll, unlockBodyScroll } from '~/assets/animations/utils/body-scroll-lock';
+import { lockBodyScroll, unlockBodyScroll } from '~/assets/animations/utils/body-scroll-lock';
 
 const { deleteInstance, getInstance, setInstance } = createElementInstanceStore();
 
@@ -55,6 +55,8 @@ const animateModalOverlay = {
 	beforeEnter: (modal) => {
 		if (!modal) return;
 
+		lockBodyScroll();
+
 		const { gsap } = getGSAP();
 		const instance = ensureInstance(modal);
 		const { overlay, shell, content } = getElements(modal);
@@ -66,8 +68,6 @@ const animateModalOverlay = {
 			gsap.set(shell, { clearProps: 'transform,opacity,scale' });
 			gsap.set(content, { opacity: 0 });
 		});
-
-		// requestAnimationFrame(lockBodyScroll);
 	},
 
 	onEnter: (modal, done, callbacks = {}) => {
@@ -143,7 +143,7 @@ const animateModalOverlay = {
 		getElements(modal).shell?.classList.remove(SHELL_OPEN_CLASS);
 		getInstance(modal)?.context?.revert();
 		deleteInstance(modal);
-		// unlockBodyScroll();
+		unlockBodyScroll();
 	},
 };
 

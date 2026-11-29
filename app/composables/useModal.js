@@ -1,13 +1,12 @@
 export function useModal() {
 	const headerPanel = useState('header-panel', () => null);
 	const overlayOpenCount = useState('modal-overlay-open-count', () => 0);
-	const pagePausedForOverlay = useState('page-paused-for-overlay', () => false);
 
 	const isHeaderPanelOpen = computed(() => Boolean(headerPanel.value));
 	const isMenuOpen = computed(() => headerPanel.value === 'menu');
 	const isContactOpen = computed(() => headerPanel.value === 'contact');
 	const isOverlayOpen = computed(() => overlayOpenCount.value > 0);
-	const isPagePaused = computed(() => pagePausedForOverlay.value || isOverlayOpen.value);
+	const isPagePaused = computed(() => isOverlayOpen.value);
 
 	const setHeaderPanel = (value) => {
 		headerPanel.value = value;
@@ -36,32 +35,12 @@ export function useModal() {
 		setHeaderPanel(null);
 	};
 
-	const prepareOverlayOpen = () => {
-		pagePausedForOverlay.value = true;
-	};
-
 	const registerOverlayOpen = () => {
 		overlayOpenCount.value += 1;
-		pagePausedForOverlay.value = false;
 	};
 
 	const registerOverlayClose = () => {
 		overlayOpenCount.value = Math.max(0, overlayOpenCount.value - 1);
-		if (overlayOpenCount.value === 0) pagePausedForOverlay.value = false;
-	};
-
-	const openOverlayAfterPause = (open) => {
-		prepareOverlayOpen();
-
-		return nextTick().then(
-			() =>
-				new Promise((resolve) => {
-					requestAnimationFrame(() => {
-						open();
-						resolve();
-					});
-				}),
-		);
 	};
 
 	return {
@@ -74,8 +53,6 @@ export function useModal() {
 		isPagePaused,
 		openContact,
 		openMenu,
-		openOverlayAfterPause,
-		prepareOverlayOpen,
 		registerOverlayClose,
 		registerOverlayOpen,
 		setContactOpen,

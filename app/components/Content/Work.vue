@@ -9,7 +9,6 @@
 	const projectsPerRow = 2;
 	const activeEntry = ref(null);
 	const isVideoReady = ref(false);
-	const { openOverlayAfterPause } = useModal();
 
 	const hasVideo = computed(() => Boolean(activeEntry.value?.vimeo || activeEntry.value?.muxPlaybackId));
 
@@ -64,10 +63,7 @@
 		}
 
 		isVideoReady.value = false;
-
-		openOverlayAfterPause(() => {
-			activeEntry.value = entry;
-		});
+		activeEntry.value = entry;
 	};
 
 	const closeEntry = () => {

@@ -14,7 +14,6 @@ const config = {
 		reveal: 'power3.out',
 		outro: 'power2.in',
 		intro: 'power3.out',
-		spring: 'transitionSpring',
 	},
 	scroll: {
 		start: 'top 82%',
