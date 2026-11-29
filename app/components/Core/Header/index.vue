@@ -50,7 +50,7 @@
 							aria-hidden="true"
 						/>
 
-						<CoreHeaderPanel>
+						<!-- <CoreHeaderPanel>
 							<template #menu>
 								<CoreHeaderMenu :links="links" />
 							</template>
@@ -58,7 +58,7 @@
 							<template #contact>
 								<CoreHeaderContact />
 							</template>
-						</CoreHeaderPanel>
+						</CoreHeaderPanel> -->
 
 						<div class="CoreHeader__sections">
 							<div class="CoreHeader__section CoreHeader__section--start">
@@ -126,7 +126,7 @@
 			border-radius: 20px;
 			outline: 1px solid rgba(var(--theme-color-secondary-rgb), 0.05);
 			overflow: hidden;
-			corner-shape: squircle;
+			/* corner-shape: squircle; */
 			transition:
 				background-color var(--theme-color-ease),
 				outline-color var(--theme-color-ease);
@@ -147,6 +147,8 @@
 			height: var(--core-header-container-height);
 			width: fit-content;
 			min-width: min(100%, 360px);
+			transform: translate3d(0, 0, 0);
+			backface-visibility: hidden;
 			scale: var(--core-header-scale);
 			opacity: var(--core-header-opacity);
 			transform-origin: center;
@@ -168,6 +170,8 @@
 			height: var(--core-header-container-height);
 			max-width: 400px;
 			color: var(--theme-color-secondary);
+			transform: translate3d(0, 0, 0);
+			backface-visibility: hidden;
 			transition: var(--theme-interactive-transition);
 
 			.CoreHeader--panel-open & {
