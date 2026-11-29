@@ -37,7 +37,7 @@
 </script>
 
 <template>
-	<header class="CoreHeader">
+	<header class="CoreHeadersss">
 		Header
 		<!-- <div class="CoreHeader__main">
 			<BlockContainer>
