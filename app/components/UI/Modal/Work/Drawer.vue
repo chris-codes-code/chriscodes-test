@@ -51,7 +51,7 @@
 					@click="toggle"
 				>
 					<StyleTag theme="secondary">
-						{{ isOpen ? '✕ Close' : 'All projects' }}
+						{{ isOpen ? '✕ Close' : 'All work' }}
 					</StyleTag>
 				</PrimitiveButton>
 			</div>
