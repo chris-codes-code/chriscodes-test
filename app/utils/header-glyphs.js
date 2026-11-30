@@ -1,26 +1,28 @@
 const CHARSET = 'CREATE*CODE*REPEAT*<>{};/\\|+-=#';
 
+const INK_LIGHT = {
+	ink: [255, 255, 255, 0.22],
+	inkHot: [255, 255, 255, 0.44],
+};
+
+const INK_DARK = {
+	ink: [20, 20, 20, 0.2],
+	inkHot: [20, 20, 20, 0.4],
+};
+
 const THEME = {
-	dark: {
-		ink: [255, 255, 255, 0.22],
-		inkHot: [255, 255, 255, 0.44],
-	},
-	light: {
-		ink: [20, 20, 20, 0.2],
-		inkHot: [20, 20, 20, 0.4],
-	},
-	blue: {
-		ink: [255, 255, 255, 0.22],
-		inkHot: [255, 255, 255, 0.44],
-	},
+	dark: INK_LIGHT,
+	light: INK_DARK,
+	red: INK_LIGHT,
+	orange: INK_LIGHT,
 	yellow: {
 		ink: [0, 0, 0, 0.22],
 		inkHot: [0, 0, 0, 0.42],
 	},
-	red: {
-		ink: [255, 255, 255, 0.22],
-		inkHot: [255, 255, 255, 0.44],
-	},
+	green: INK_LIGHT,
+	blue: INK_LIGHT,
+	purple: INK_LIGHT,
+	pink: INK_LIGHT,
 };
 
 const THEME_BLEND_MS = 500;

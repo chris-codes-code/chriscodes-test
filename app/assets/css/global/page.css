@@ -24,6 +24,11 @@ html {
 }
 
 body {
+	--theme-modal-surface: var(--theme-color-primary);
+	--theme-modal-surface-rgb: var(--theme-color-primary-rgb);
+	--theme-modal-ink: var(--theme-color-secondary);
+	--theme-modal-ink-rgb: var(--theme-color-secondary-rgb);
+
 	&[data-theme='dark'] {
 		--theme-color-primary: var(--color-dark);
 		--theme-color-primary-rgb: var(--color-dark-rgb);
@@ -44,14 +49,24 @@ body {
 		--page-wash-dark: rgba(20, 20, 20, 0.06);
 	}
 
-	&[data-theme='blue'] {
-		--theme-color-primary: var(--color-blue);
-		--theme-color-primary-rgb: var(--color-blue-rgb);
+	&[data-theme='red'] {
+		--theme-color-primary: var(--color-red);
+		--theme-color-primary-rgb: var(--color-red-rgb);
 		--theme-color-secondary: var(--color-white);
 		--theme-color-secondary-rgb: var(--color-white-rgb);
 		--theme-ink-rgb: var(--theme-color-secondary-rgb);
 		--page-wash-light: rgba(255, 255, 255, 0.1);
 		--page-wash-dark: rgba(0, 0, 0, 0.16);
+	}
+
+	&[data-theme='orange'] {
+		--theme-color-primary: var(--color-orange);
+		--theme-color-primary-rgb: var(--color-orange-rgb);
+		--theme-color-secondary: var(--color-white);
+		--theme-color-secondary-rgb: var(--color-white-rgb);
+		--theme-ink-rgb: var(--theme-color-secondary-rgb);
+		--page-wash-light: rgba(255, 255, 255, 0.12);
+		--page-wash-dark: rgba(0, 0, 0, 0.14);
 	}
 
 	&[data-theme='yellow'] {
@@ -65,14 +80,44 @@ body {
 		--page-wash-dark: rgba(0, 0, 0, 0.08);
 	}
 
-	&[data-theme='red'] {
-		--theme-color-primary: var(--color-red);
-		--theme-color-primary-rgb: var(--color-red-rgb);
+	&[data-theme='green'] {
+		--theme-color-primary: var(--color-green);
+		--theme-color-primary-rgb: var(--color-green-rgb);
 		--theme-color-secondary: var(--color-white);
 		--theme-color-secondary-rgb: var(--color-white-rgb);
 		--theme-ink-rgb: var(--theme-color-secondary-rgb);
 		--page-wash-light: rgba(255, 255, 255, 0.1);
 		--page-wash-dark: rgba(0, 0, 0, 0.16);
+	}
+
+	&[data-theme='blue'] {
+		--theme-color-primary: var(--color-blue);
+		--theme-color-primary-rgb: var(--color-blue-rgb);
+		--theme-color-secondary: var(--color-white);
+		--theme-color-secondary-rgb: var(--color-white-rgb);
+		--theme-ink-rgb: var(--theme-color-secondary-rgb);
+		--page-wash-light: rgba(255, 255, 255, 0.1);
+		--page-wash-dark: rgba(0, 0, 0, 0.16);
+	}
+
+	&[data-theme='purple'] {
+		--theme-color-primary: var(--color-purple);
+		--theme-color-primary-rgb: var(--color-purple-rgb);
+		--theme-color-secondary: var(--color-white);
+		--theme-color-secondary-rgb: var(--color-white-rgb);
+		--theme-ink-rgb: var(--theme-color-secondary-rgb);
+		--page-wash-light: rgba(255, 255, 255, 0.1);
+		--page-wash-dark: rgba(0, 0, 0, 0.16);
+	}
+
+	&[data-theme='pink'] {
+		--theme-color-primary: var(--color-pink);
+		--theme-color-primary-rgb: var(--color-pink-rgb);
+		--theme-color-secondary: var(--color-white);
+		--theme-color-secondary-rgb: var(--color-white-rgb);
+		--theme-ink-rgb: var(--theme-color-secondary-rgb);
+		--page-wash-light: rgba(255, 255, 255, 0.12);
+		--page-wash-dark: rgba(0, 0, 0, 0.14);
 	}
 
 	position: relative;

@@ -35,6 +35,8 @@ export const THEME_OPTIONS = [
 
 const THEMES = THEME_OPTIONS.map((option) => option.id);
 
+const DARKISH_THEMES = new Set(['dark', 'blue', 'red']);
+
 const getDefaultTheme = () => 'dark';
 
 const applyThemeTransition = () => {
@@ -64,6 +66,9 @@ export function useTheme() {
 
 	if (!THEMES.includes(theme.value)) theme.value = 'dark';
 
+	const isDarkish = computed(() => DARKISH_THEMES.has(theme.value));
+	const isLightish = computed(() => !isDarkish.value);
+
 	const setTheme = (next) => {
 		if (!THEMES.includes(next) || next === theme.value) return;
 
@@ -72,13 +77,14 @@ export function useTheme() {
 	};
 
 	const toggleTheme = () => {
-		const darkish = theme.value === 'dark' || theme.value === 'blue' || theme.value === 'red';
-		setTheme(darkish ? 'light' : 'dark');
+		setTheme(isDarkish.value ? 'light' : 'dark');
 	};
 
 	return {
 		theme,
 		themes: THEME_OPTIONS,
+		isDarkish,
+		isLightish,
 		setTheme,
 		toggleTheme,
 	};

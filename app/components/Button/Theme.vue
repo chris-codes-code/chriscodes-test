@@ -1,16 +1,12 @@
 <script setup>
-	const { theme, toggleTheme } = useTheme();
-
-	const changeTheme = () => {
-		toggleTheme();
-	};
+	const { isDarkish, toggleTheme } = useTheme();
 </script>
 
 <template>
 	<PrimitiveButton
 		class="ButtonTheme"
 		label="Change theme"
-		@click="changeTheme"
+		@click="toggleTheme"
 	>
 		<StyleUIButtonIcon>
 			<Transition
@@ -18,7 +14,7 @@
 				mode="out-in"
 			>
 				<SVGIcon
-					v-if="theme === 'dark' || theme === 'blue' || theme === 'red'"
+					v-if="isDarkish"
 					key="dark"
 					class="ButtonTheme__icon"
 					icon="dark"

@@ -29,6 +29,27 @@
 			rgb: '20, 20, 20',
 		},
 		{
+			name: 'Red',
+			variable: '--color-red',
+			rgbVariable: '--color-red-rgb',
+			hex: '#c1121f',
+			rgb: '193, 18, 31',
+		},
+		{
+			name: 'Orange',
+			variable: '--color-orange',
+			rgbVariable: '--color-orange-rgb',
+			hex: '#ea580c',
+			rgb: '234, 88, 12',
+		},
+		{
+			name: 'Green',
+			variable: '--color-green',
+			rgbVariable: '--color-green-rgb',
+			hex: '#15803d',
+			rgb: '21, 128, 61',
+		},
+		{
 			name: 'Blue',
 			variable: '--color-blue',
 			rgbVariable: '--color-blue-rgb',
@@ -36,11 +57,18 @@
 			rgb: '10, 36, 99',
 		},
 		{
-			name: 'Red',
-			variable: '--color-red',
-			rgbVariable: '--color-red-rgb',
-			hex: '#c1121f',
-			rgb: '193, 18, 31',
+			name: 'Purple',
+			variable: '--color-purple',
+			rgbVariable: '--color-purple-rgb',
+			hex: '#6b21a8',
+			rgb: '107, 33, 168',
+		},
+		{
+			name: 'Pink',
+			variable: '--color-pink',
+			rgbVariable: '--color-pink-rgb',
+			hex: '#db2777',
+			rgb: '219, 39, 119',
 		},
 	];
 

@@ -102,6 +102,24 @@ export const svg = {
 		`,
 		viewBox: `0 0 12 12`,
 	},
+	next: {
+		path: `
+			<path
+				fill="currentColor"
+				d="m0 3.3 13.823 14.376L.17 31.876 3.173 35 20 17.5 3.173 0 0 3.3Z"
+			/>
+		`,
+		viewBox: '0 0 20 35',
+	},
+	previous: {
+		path: `
+			<path
+				fill="currentColor"
+				d="M20 31.7 6.177 17.324l13.654-14.2L16.827 0 0 17.5 16.827 35 20 31.7Z"
+			/>
+		`,
+		viewBox: '0 0 20 35',
+	},
 	menu: {
 		path: `
 			<path

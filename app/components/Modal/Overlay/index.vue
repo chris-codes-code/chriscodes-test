@@ -67,7 +67,7 @@
 			<div
 				v-if="isOpen"
 				class="ModalOverlay"
-				:class="attrs.class"
+				v-bind="attrs"
 				role="dialog"
 				aria-modal="true"
 			>
@@ -79,7 +79,7 @@
 
 				<div class="ModalOverlay__container">
 					<div
-						class="ModalOverlay__tray --theme"
+						class="ModalOverlay__tray"
 						data-lenis-prevent
 					>
 						<div class="ModalOverlay__sections">
@@ -147,13 +147,17 @@
 		}
 
 		&__tray {
+			--theme-ink-rgb: var(--theme-modal-ink-rgb);
+
 			position: relative;
 			width: 100%;
 			height: 100%;
 			overflow: auto;
+			background-color: var(--theme-modal-surface);
+			color: var(--theme-modal-ink);
 			border-radius: var(--radius);
 			corner-shape: squircle;
-			border: 1px solid rgba(var(--theme-color-secondary-rgb), 0.05);
+			border: 1px solid rgba(var(--theme-modal-ink-rgb), 0.05);
 			box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
 			-webkit-overflow-scrolling: touch;
 			overscroll-behavior: none;
@@ -161,6 +165,7 @@
 			backface-visibility: hidden;
 			transform-style: preserve-3d;
 			will-change: transform;
+			transition: var(--theme-transition);
 		}
 
 		&__sections {

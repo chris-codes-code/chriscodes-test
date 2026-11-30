@@ -47,7 +47,7 @@
 			if (active instanceof HTMLElement) active.blur();
 		}
 
-		openWork(entry);
+		openWork(entry, props.entries);
 	};
 </script>
 

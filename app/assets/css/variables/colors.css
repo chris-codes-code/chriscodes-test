@@ -8,8 +8,16 @@
 	--color-accent-text: var(--color-accent);
 	--color-dark: #141414;
 	--color-dark-rgb: 20, 20, 20;
-	--color-blue: #0a2463;
-	--color-blue-rgb: 10, 36, 99;
 	--color-red: #c1121f;
 	--color-red-rgb: 193, 18, 31;
+	--color-orange: #ea580c;
+	--color-orange-rgb: 234, 88, 12;
+	--color-green: #15803d;
+	--color-green-rgb: 21, 128, 61;
+	--color-blue: #0a2463;
+	--color-blue-rgb: 10, 36, 99;
+	--color-purple: #6b21a8;
+	--color-purple-rgb: 107, 33, 168;
+	--color-pink: #db2777;
+	--color-pink-rgb: 219, 39, 119;
 }
